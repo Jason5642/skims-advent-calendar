@@ -18,6 +18,9 @@
   <meta property="og:image" content="https://www.skimsadventcalendar.com/assets/skims-advent-calendar-2026-breakdown.png">
   <meta property="og:url" content="https://www.skimsadventcalendar.com/contents/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 
   <script type="application/ld+json">
@@ -83,71 +86,83 @@
 </head>
 <body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-nude">
 
-  <div class="sticky top-0 z-50">
-    <aside class="bg-brand-charcoal text-white text-xs py-2.5 px-4 text-center font-medium shadow-md">
-      🚨 <strong class="text-amber-300">FULL INVENTORY:</strong> 7 hair accessories, 3 keychains, 2 novelty items — 0% shapewear.
-      <a href="/vs-panty/" class="underline ml-2 text-white hover:text-amber-200 font-bold">Compare vs $450 Panty Box &rarr;</a>
-    </aside>
-    <header class="border-b border-brand-nude/80 bg-white/95 backdrop-blur">
-      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <a href="/" class="text-xl font-black tracking-tight text-brand-charcoal flex items-center whitespace-nowrap shrink-0">
-          SKIMS<span class="text-brand-accent">TRUTH</span>
-          <span class="ml-2 text-[10px] bg-red-100 text-red-800 font-mono font-bold px-1.5 py-0.5 rounded uppercase whitespace-nowrap">2026 LAB</span>
-        </a>
-        <nav class="hidden lg:flex items-center space-x-5 text-xs uppercase tracking-wider font-bold text-gray-700 whitespace-nowrap">
-          <a href="/" class="hover:text-brand-accent transition">2026 Hub</a>
-          <a href="/vs-panty/" class="hover:text-brand-accent transition">$148 vs $450</a>
-          <a href="/contents/" class="text-brand-accent transition">All 12 Items</a>
-          <a href="/worth-it/" class="hover:text-brand-accent transition">Worth It?</a>
-          <a href="/refund/" class="hover:text-brand-accent transition text-red-600">Refund Guide</a>
-          <a href="/alternatives/" class="hover:text-brand-accent transition">Alternatives</a>
-        </nav>
-        <div class="flex items-center space-x-2 shrink-0">
-          <a href="/de/" hreflang="de" class="bg-brand-cream border border-brand-nude text-brand-charcoal px-2.5 py-2 rounded-lg text-xs font-bold hover:bg-brand-nude transition whitespace-nowrap">DE</a>
-          <a href="/pl/" hreflang="pl" class="bg-brand-cream border border-brand-nude text-brand-charcoal px-2.5 py-2 rounded-lg text-xs font-bold hover:bg-brand-nude transition whitespace-nowrap">PL</a>
-          <a href="/refund/" class="bg-brand-accent text-white px-3.5 py-2 rounded-lg text-xs font-bold hover:bg-red-700 transition shadow-sm whitespace-nowrap">Refund Tool</a>
-        </div>
+  <header class="aw-top sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="aw-brand shrink-0">
+        <span class="aw-brand-badge">S</span>
+        <span>SKIMS Truth Lab</span>
+      </a>
+      <nav class="aw-nav hidden lg:flex items-center space-x-5 whitespace-nowrap">
+        <a href="/">2026 Hub</a>
+        <a href="/vs-panty/">$148 vs $450</a>
+        <a href="/contents/" class="text-amber-300">All 12 Items</a>
+        <a href="/worth-it/">Worth It?</a>
+        <a href="/refund/">Refund Guide</a>
+        <a href="/alternatives/">Alternatives</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/de/" hreflang="de" class="aw-lang-pill">DE</a>
+        <a href="/pl/" hreflang="pl" class="aw-lang-pill">PL</a>
+        <a href="/refund/" class="aw-btn-red whitespace-nowrap">Refund Tool</a>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
+
+  <section class="aw-hero">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="aw-pill-notice">
+          <span>✨ Full Inventory: 7 hair accessories, 3 keychains, 2 novelty items — 0% shapewear</span>
+          <a href="/vs-panty/">Compare vs $450 Panty Box &rarr;</a>
+        </div>
+        <nav aria-label="Breadcrumb" class="text-xs text-gray-300 flex items-center gap-2">
+          <a href="/" class="hover:underline">Home</a>
+          <span>/</span>
+          <span class="text-amber-300 font-semibold">All 12 Items Inside</span>
+        </nav>
+      </div>
+
+      <div class="max-w-4xl mb-7">
+        <p class="aw-kicker">Full Inventory · 12-Door Audit</p>
+        <h1 class="aw-hero-title mb-3">
+          What's Inside the SKIMS Advent Calendar 2026? All 12 Items
+        </h1>
+        <p class="aw-hero-sub">
+          Every door revealed from the viral <strong>$148 SKIMS Accessories Advent Calendar</strong>, including our interactive 12-door unboxing simulator and unbranded wholesale cost estimates (~$18.50 total). Looking for the underwear edition? <a href="/vs-panty/" class="underline font-bold text-amber-300">See the $148 vs $450 Panty Calendar comparison &rarr;</a>
+        </p>
+      </div>
+
+      <div class="aw-stage" id="unboxing-sim">
+        <div>
+          <div class="aw-lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="aw-box" id="doorsGrid"></div>
+        </div>
+        <aside class="aw-panel space-y-4">
+          <div class="flex items-center justify-between border-b border-brand-nude pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">Interactive Tool</span>
+              <h2 class="text-xl font-bold text-brand-charcoal">Virtual 12-Door Unboxing</h2>
+            </div>
+            <span class="bg-red-100 text-red-800 font-mono text-xs font-bold px-2.5 py-1 rounded-full">0 Apparel</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-center text-xs">
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude"><span class="text-gray-500 block">Doors Opened</span><span id="doorsCount" class="font-extrabold text-brand-charcoal text-base">0 / 12</span></div>
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude"><span class="text-gray-500 block">Revealed Value</span><span id="revealedValue" class="font-extrabold text-red-600 text-base">$0.00</span></div>
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude"><span class="text-gray-500 block">Clothing Found</span><span class="font-extrabold text-red-600 text-base">0 (Zero)</span></div>
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude"><span class="text-gray-500 block">Current Deficit</span><span id="priceDeficit" class="font-extrabold text-brand-charcoal text-base">-$148.00</span></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openAllDoors()" class="aw-btn-red grow">Open All Doors</button>
+            <button type="button" onclick="resetDoors()" class="aw-btn-paper">Reset</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
   <main class="max-w-6xl mx-auto px-4 py-8">
-    <nav aria-label="Breadcrumb" class="text-xs text-gray-500 mb-4 flex items-center space-x-2">
-      <a href="/" class="hover:underline">Home</a>
-      <span>/</span>
-      <span class="text-brand-charcoal font-semibold">All 12 Items Inside</span>
-    </nav>
-
-    <div class="max-w-4xl mb-8">
-      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-brand-charcoal leading-tight mb-4">
-        What's Inside the SKIMS Advent Calendar 2026? All 12 Items
-      </h1>
-      <p class="text-base md:text-lg text-gray-600 leading-relaxed">
-        Every door revealed from the viral <strong>$148 SKIMS Accessories Advent Calendar</strong>, including our interactive 12-door unboxing simulator and unbranded wholesale cost estimates (~$18.50 total). Looking for the underwear edition? <a href="/vs-panty/" class="underline font-bold text-brand-accent">See the $148 vs $450 Panty Calendar comparison &rarr;</a>
-      </p>
-    </div>
-
-    <section id="unboxing-sim" class="bg-white border-2 border-brand-charcoal rounded-3xl p-6 md:p-8 mb-12 shadow-lg">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-accent block mb-1">🎮 Interactive Tool</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-charcoal">Virtual 12-Door Unboxing Simulator</h2>
-          <p class="text-xs md:text-sm text-gray-600 mt-1">Click any door to reveal its contents and real-time deficit vs. $148.</p>
-        </div>
-        <div class="mt-4 md:mt-0 flex gap-2">
-          <button type="button" onclick="openAllDoors()" class="bg-brand-charcoal hover:bg-black text-white text-xs font-bold px-3 py-2 rounded-lg transition">Open All Doors</button>
-          <button type="button" onclick="resetDoors()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold px-3 py-2 rounded-lg transition">Reset</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-brand-cream p-4 rounded-xl border border-brand-nude mb-6 text-center text-xs">
-        <div><span class="text-gray-500 block">Doors Opened:</span><span id="doorsCount" class="font-extrabold text-brand-charcoal text-base">0 / 12</span></div>
-        <div><span class="text-gray-500 block">Revealed Real Value:</span><span id="revealedValue" class="font-extrabold text-red-600 text-base">$0.00</span></div>
-        <div><span class="text-gray-500 block">Clothing Found:</span><span class="font-extrabold text-red-600 text-base">0 (Zero)</span></div>
-        <div><span class="text-gray-500 block">Current Deficit:</span><span id="priceDeficit" class="font-extrabold text-brand-charcoal text-base">-$148.00</span></div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" id="doorsGrid"></div>
-    </section>
 
     <section id="contents-breakdown" class="mb-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
@@ -211,22 +226,24 @@
     </section>
   </main>
 
-  <footer class="bg-white border-t border-brand-nude py-8 text-center text-xs text-gray-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-2">
+  <footer class="aw-foot text-center text-xs">
+    <div class="max-w-6xl mx-auto space-y-2.5">
+      <p class="font-serif text-base text-white font-bold">Holiday Box Truth Lab</p>
       <p><strong>Disclaimer:</strong> Independent consumer research. Not affiliated with SKIMS LLC.</p>
-      <p>
-        <a href="/" class="underline">Home</a> |
-        <a href="/vs-panty/" class="underline">$148 vs $450</a> |
-        <a href="/worth-it/" class="underline">Worth It</a> |
-        <a href="/refund/" class="underline">Refund</a> |
-        <a href="/alternatives/" class="underline">Alternatives</a> |
-        <a href="/de/" class="underline">Deutsch</a> |
+      <p class="flex flex-wrap justify-center gap-3 pt-1">
+        <a href="/" class="underline">Home</a>
+        <a href="/vs-panty/" class="underline">$148 vs $450</a>
+        <a href="/worth-it/" class="underline">Worth It</a>
+        <a href="/refund/" class="underline">Refund</a>
+        <a href="/alternatives/" class="underline">Alternatives</a>
+        <a href="/de/" class="underline">Deutsch</a>
         <a href="/pl/" class="underline">Polski</a>
       </p>
     </div>
   </footer>
 
   <script>
+    const themes = ["red", "green", "navy", "gold"];
     const doorsData = [
       { day: 1, name: "6x Satin Scrunchies", cost: 2.50, tag: "Basic Satin" },
       { day: 2, name: "6x Branded Bobby Pins", cost: 0.80, tag: "Wire Pins" },
@@ -244,20 +261,22 @@
     let openedDoors = new Set();
     const doorsGrid = document.getElementById('doorsGrid');
     function renderDoors() {
-      doorsGrid.innerHTML = doorsData.map(item => `
-        <div class="door-card h-36 cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : ''}" onclick="toggleDoor(${item.day})">
+      doorsGrid.innerHTML = doorsData.map((item, idx) => {
+        const th = themes[idx % themes.length];
+        return `
+        <div class="door-card cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : (item.day === 1 && openedDoors.size === 0 ? 'is-glow' : '')}" data-theme="${th}" onclick="toggleDoor(${item.day})">
           <div class="door-inner w-full h-full relative">
-            <div class="door-front absolute inset-0 bg-brand-charcoal text-brand-cream border-2 border-brand-mocha rounded-xl flex flex-col items-center justify-center p-2 shadow hover:bg-black transition">
-              <span class="text-2xl font-black font-mono text-amber-300">#${item.day}</span>
-              <span class="text-[10px] uppercase font-bold tracking-wider text-gray-300 mt-1">Tap to Open</span>
+            <div class="door-front absolute inset-0 flex flex-col items-center justify-center p-2">
+              <span class="door-num-badge">${item.day}</span>
+              <span class="text-[10px] uppercase font-bold tracking-wider mt-2 relative z-10 ${th === 'gold' ? 'text-amber-900' : 'text-brand-cream'}">Open Door</span>
             </div>
-            <div class="door-back absolute inset-0 bg-white border-2 border-red-200 rounded-xl p-2.5 flex flex-col justify-between text-left shadow-inner">
-              <div><span class="text-[9px] font-bold uppercase bg-red-100 text-red-700 px-1.5 py-0.5 rounded font-mono">Day ${item.day}</span><h4 class="text-xs font-extrabold text-brand-charcoal line-clamp-2 mt-1">${item.name}</h4></div>
-              <div><span class="text-[10px] text-gray-400 block">Est. Cost: <strong class="text-red-600 font-mono">$${item.cost.toFixed(2)}</strong></span><span class="text-[9px] text-gray-500 font-medium block truncate">${item.tag}</span></div>
+            <div class="door-back absolute inset-0 p-2.5 flex flex-col justify-between text-left">
+              <div><span class="text-[9px] font-bold uppercase bg-red-100 text-red-700 px-1.5 py-0.5 rounded font-mono">Day ${item.day}</span><h4 class="text-xs font-bold text-brand-charcoal line-clamp-2 mt-1 leading-tight">${item.name}</h4></div>
+              <div><span class="text-[10px] text-gray-500 block">Cost: <strong class="text-red-600 font-mono">$${item.cost.toFixed(2)}</strong></span><span class="text-[9px] text-gray-500 font-medium block truncate">${item.tag}</span></div>
             </div>
           </div>
         </div>
-      `).join('');
+      `; }).join('');
       const count = openedDoors.size;
       let total = 0;
       openedDoors.forEach(day => { const it = doorsData.find(d => d.day === day); if (it) total += it.cost; });

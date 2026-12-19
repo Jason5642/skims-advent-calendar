@@ -41,7 +41,10 @@
   <meta name="twitter:description" content="Alle 12 Türchen enthüllt: 0 Teile Kleidung, ~18,50 $ Warenwert &amp; E-Mail-Vorlage für Erstattung.">
   <meta name="twitter:image" content="https://www.skimsadventcalendar.com/assets/skims-adventskalender-2026-uebersicht.png">
 
-  <!-- Zero-Dependency Static Stylesheet -->
+  <!-- Typography & Zero-Dependency Static Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 
   <!-- Schema.org JSON-LD Structured Data (German) -->
@@ -174,150 +177,177 @@
 </head>
 <body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-nude">
 
-  <!-- Combined Sticky Header Wrapper -->
-  <div class="sticky top-0 z-50">
-    <aside class="bg-brand-charcoal text-white text-xs py-2.5 px-4 text-center font-medium shadow-md">
-      🚨 <strong class="text-amber-300">UPDATE 2026:</strong> SKIMS bietet Käufern 100 % Rückerstattung oder 150 $ Store-Guthaben.
-      <a href="#refund-center" class="underline ml-2 text-white hover:text-amber-200 font-bold">Zur E-Mail-Vorlage &rarr;</a>
-    </aside>
+  <!-- Sticky Midnight Header -->
+  <header class="aw-top sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="/de/" class="aw-brand shrink-0">
+        <span class="aw-brand-badge">S</span>
+        <span>SKIMS Truth Lab DE</span>
+      </a>
 
-    <header class="border-b border-brand-nude/80 bg-white/95 backdrop-blur">
-      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center shrink-0">
-          <a href="/de/" class="text-xl font-black tracking-tight text-brand-charcoal flex items-center whitespace-nowrap">
-            SKIMS<span class="text-brand-accent">TRUTH</span>
-            <span class="ml-2 text-[10px] bg-red-100 text-red-800 font-mono font-bold px-1.5 py-0.5 rounded uppercase whitespace-nowrap">2026 DE</span>
-          </a>
-        </div>
+      <nav class="aw-nav hidden lg:flex items-center space-x-5 whitespace-nowrap">
+        <a href="#unboxing-sim">12-Türchen-Box</a>
+        <a href="#contents-breakdown">Alle 12 Inhalte</a>
+        <a href="#calculator">Preis-Rechner</a>
+        <a href="#comparison">Vergleich</a>
+        <a href="#alternatives-de">Alternativen</a>
+        <a href="#refund-center">Erstattung</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
-        <nav class="hidden lg:flex items-center space-x-5 text-xs uppercase tracking-wider font-bold text-gray-700 whitespace-nowrap">
-          <a href="#tldr-summary" class="hover:text-brand-accent transition">Kurz-Check</a>
-          <a href="#unboxing-sim" class="hover:text-brand-accent transition text-brand-accent">12-Türchen-Simulator</a>
-          <a href="#contents-breakdown" class="hover:text-brand-accent transition">Alle 12 Inhalte</a>
-          <a href="#calculator" class="hover:text-brand-accent transition">Preis-Rechner</a>
-          <a href="#comparison" class="hover:text-brand-accent transition">Vergleich</a>
-          <a href="#alternatives-de" class="hover:text-brand-accent transition font-extrabold text-green-700">Alternativen</a>
-          <a href="#refund-center" class="hover:text-brand-accent transition font-extrabold text-red-600">Erstattung</a>
-          <a href="#faq" class="hover:text-brand-accent transition">FAQ</a>
-        </nav>
-
-        <div class="flex items-center space-x-2 shrink-0">
-          <a href="/" hreflang="en" class="bg-brand-cream border border-brand-nude text-brand-charcoal px-2.5 py-2 rounded-lg text-xs font-bold hover:bg-brand-nude transition whitespace-nowrap" title="English Version">
-            EN
-          </a>
-          <a href="/pl/" hreflang="pl" class="bg-brand-cream border border-brand-nude text-brand-charcoal px-2.5 py-2 rounded-lg text-xs font-bold hover:bg-brand-nude transition whitespace-nowrap" title="Wersja polska">
-            PL
-          </a>
-          <a href="#unboxing-sim" class="bg-brand-accent text-white px-3.5 py-2 rounded-lg text-xs font-bold hover:bg-red-700 transition shadow-sm whitespace-nowrap">
-            12 Türchen öffnen
-          </a>
-        </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" hreflang="en" class="aw-lang-pill" title="English Version">EN</a>
+        <a href="/pl/" hreflang="pl" class="aw-lang-pill" title="Wersja polska">PL</a>
+        <a href="#refund-center" class="aw-btn-red whitespace-nowrap">
+          Erstattung anfordern
+        </a>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
+
+  <!-- Starry Winter Night Hero + Interactive Walnut & Velvet 12-Door Advent Calendar -->
+  <section class="aw-hero">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="aw-pill-notice">
+          <span>✨ Update 2026: SKIMS bietet Käufern 100 % Rückerstattung oder 150 $ Guthaben</span>
+          <a href="#refund-center">Zur E-Mail-Vorlage &rarr;</a>
+        </div>
+        <nav aria-label="Breadcrumb" class="text-xs text-gray-300 flex items-center gap-2">
+          <a href="https://www.skimsadventcalendar.com/" class="hover:underline">Home (EN)</a>
+          <span>/</span>
+          <span class="text-amber-300 font-semibold">SKIMS Adventskalender 2026</span>
+        </nav>
+      </div>
+
+      <div class="max-w-4xl mb-7">
+        <p class="aw-kicker">Unboxing-Analyse 2026 · EU, UK, US &amp; Kanada</p>
+        <h1 class="aw-hero-title mb-3">
+          SKIMS Adventskalender 2026: Alle 12 Inhalte, Preis &amp; Testurteil
+        </h1>
+        <p class="aw-hero-sub">
+          Was steckt wirklich im viralen <strong>SKIMS Adventskalender</strong> von Kim Kardashian? Hier findest du die komplette Liste aller 12 Türchen, den geschätzten realen Warenwert (~18,50 $), globale Preise (165 €+ EUR / 148 $ USD / 158 £ GBP) und die Vorlage für deine 100-%-Rückerstattung.
+        </p>
+      </div>
+
+      <!-- Two-Column Interactive Advent Calendar Stage -->
+      <div class="aw-stage" id="unboxing-sim">
+
+        <!-- Left: Fairy Lights + Walnut Wood & Burgundy Velvet Box -->
+        <div>
+          <div class="aw-lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="aw-box" id="doorsGrid" aria-label="Virtueller 12-Türchen SKIMS Adventskalender"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-gray-300 px-1">
+            <span>Klicke auf jedes Türchen #1–#12, um Inhalt &amp; geschätzten Wert zu enthüllen.</span>
+            <span class="font-mono text-amber-300">Stand: 2026</span>
+          </div>
+        </div>
+
+        <!-- Right: Warm Cream Parchment Inspection & TL;DR Side Panel -->
+        <aside id="tldr-summary" class="aw-panel space-y-4">
+          <div class="flex items-center justify-between border-b border-brand-nude pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">Faktencheck auf einen Blick</span>
+              <h2 class="text-xl font-bold text-brand-charcoal">Live Türchen-Check</h2>
+            </div>
+            <span class="bg-red-100 text-red-800 font-mono text-xs font-bold px-2.5 py-1 rounded-full">12 / 100</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude">
+              <span class="text-[11px] text-gray-500 block">Verkaufspreis</span>
+              <span class="text-base font-extrabold text-brand-charcoal whitespace-nowrap">165 €+ / 148 $</span>
+              <span class="text-[10px] text-gray-500 block">158 £ UK / 276 $ CAD</span>
+            </div>
+            <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude">
+              <span class="text-[11px] text-gray-500 block">Realer Warenwert</span>
+              <span class="text-base font-extrabold text-red-600 whitespace-nowrap">~18,50 $</span>
+              <span class="text-[10px] text-gray-500 block">0 Teile Shapewear</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-3.5 border border-brand-nude shadow-inner space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">Geöffnet: <strong id="doorsCount" class="text-brand-charcoal">0 / 12</strong></span>
+              <span class="text-gray-500">Wert: <strong id="revealedValue" class="text-red-600 font-mono">$0.00</strong></span>
+              <span class="text-gray-500">Differenz: <strong id="priceDeficit" class="text-brand-charcoal font-mono">-$148.00</strong></span>
+            </div>
+            <div id="doorSpotlight" class="text-xs text-gray-700 bg-brand-cream/80 border border-brand-nude rounded-lg p-2.5 leading-relaxed">
+              <strong>Fazit: Keine Kaufempfehlung.</strong> Hinter allen 12 Türchen stecken nur Haar-Accessoires, drei Schlüsselanhänger und ein Schaumstoff-Toy – keinerlei Kleidung.
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openAllDoors()" class="aw-btn-red grow">
+              Alle 12 öffnen
+            </button>
+            <button type="button" onclick="resetDoors()" class="aw-btn-paper">
+              Zurücksetzen
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <a href="#alternatives-de" class="aw-btn-green text-center">
+              Alternativen ab 15 € &rarr;
+            </a>
+            <a href="#refund-center" class="aw-btn-gold text-center">
+              100 % Erstattung &rarr;
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
 
   <main class="max-w-6xl mx-auto px-4 py-8">
 
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="text-xs text-gray-500 mb-4 flex items-center space-x-2">
-      <a href="https://www.skimsadventcalendar.com/" class="hover:underline">Home (EN)</a>
-      <span>/</span>
-      <span class="text-brand-charcoal font-semibold">SKIMS Adventskalender 2026</span>
-    </nav>
-
-    <!-- Hero Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-      <div class="lg:col-span-8">
-
-        <div class="flex flex-wrap gap-2 mb-3">
-          <span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-md">Unboxing-Analyse 2026</span>
-          <span class="bg-gray-200 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded-md">EU, UK, US &amp; Kanada Preise</span>
-          <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-md">Status: Aus dem Shop entfernt</span>
+    <!-- Infographic + Global Pricing -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12 mt-2">
+      <figure class="lg:col-span-8 aw-card p-4">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <div>
+            <span class="aw-kicker mb-0">Kompaktauswertung</span>
+            <h2 class="text-xl md:text-2xl text-brand-charcoal">SKIMS Adventskalender 2026 Übersicht</h2>
+          </div>
+          <a href="/" class="aw-btn-paper py-1 px-3 text-xs">English Version &rarr;</a>
         </div>
+        <img src="/assets/skims-adventskalender-2026-uebersicht.png"
+             width="1200"
+             height="630"
+             alt="SKIMS Adventskalender 2026 Übersicht: 165 Euro Preis vs 18,50 Dollar Warenwert und 0 Teile Kleidung"
+             class="w-full rounded-xl border border-brand-nude">
+        <figcaption class="text-xs text-gray-500 mt-3 px-1">
+          Kompaktauswertung des SKIMS Accessories Adventskalenders 2026.
+        </figcaption>
+      </figure>
 
-        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-brand-charcoal leading-tight mb-4">
-          SKIMS Adventskalender 2026: Alle 12 Inhalte, Preis &amp; Testurteil
-        </h1>
-        <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-6">
-          Was steckt wirklich im viralen <strong>SKIMS Adventskalender</strong> von Kim Kardashian? Hier findest du die komplette Liste aller 12 Türchen, den geschätzten realen Warenwert (~18,50 $), globale Preise (165 €+ EUR / 148 $ USD / 158 £ GBP) und die Vorlage für deine 100-%-Rückerstattung.
-        </p>
-
-        <!-- Direct Answer Block -->
-        <section id="tldr-summary" class="bg-white border-2 border-red-300 rounded-2xl p-6 shadow-sm mb-6">
-          <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
-            <h2 class="text-xs font-black uppercase tracking-wider text-red-700 flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
-              Faktencheck auf einen Blick (TL;DR)
-            </h2>
-            <span class="text-xs text-gray-400 font-mono">Stand: 30. Nov 2026</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mb-4">
-            <div class="p-3 bg-brand-cream rounded-xl">
-              <span class="text-xs text-gray-500 block">Verkaufspreis</span>
-              <span class="text-lg md:text-xl font-extrabold text-brand-charcoal whitespace-nowrap">165 €+</span>
-              <span class="text-[10px] text-gray-500 block">148 $ US / 158 £ UK</span>
-            </div>
-            <div class="p-3 bg-brand-cream rounded-xl">
-              <span class="text-xs text-gray-500 block">Realer Warenwert</span>
-              <span class="text-lg md:text-xl font-extrabold text-red-600 whitespace-nowrap">~18,50 $</span>
-              <span class="text-[10px] text-gray-500 block">Geschätzter EK-Wert</span>
-            </div>
-            <div class="p-3 bg-brand-cream rounded-xl">
-              <span class="text-xs text-gray-500 block">Shapewear / Kleidung</span>
-              <span class="text-lg md:text-xl font-extrabold text-red-600 whitespace-nowrap">0 Teile</span>
-              <span class="text-[10px] text-gray-500 block">0 % Bekleidung</span>
-            </div>
-            <div class="p-3 bg-brand-cream rounded-xl">
-              <span class="text-xs text-gray-500 block">Gesamtbewertung</span>
-              <span class="text-lg md:text-xl font-extrabold text-red-600 whitespace-nowrap">12 / 100</span>
-              <span class="text-[10px] text-red-500 font-bold block">1,2 / 5 Sterne</span>
-            </div>
-          </div>
-
-          <p class="text-xs md:text-sm text-gray-700 leading-normal mb-4">
-            <strong>Fazit:</strong> <strong>Keine Kaufempfehlung.</strong> Hinter allen 12 Türchen verbergen sich ausschließlich günstige Haar-Accessoires, drei Schlüsselanhänger, ein Band und ein Schaumstoff-Gadget – keinerlei Bodysuits, Unterwäsche oder Loungewear. Nach massiver Kritik erstattet SKIMS den vollen Kaufpreis oder bietet 150 $ Guthaben an.
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <a href="#alternatives-de" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">Bessere Alternativen ab 15 € &rarr;</a>
-            <a href="#refund-center" class="bg-brand-charcoal hover:bg-black text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">100 % Erstattung beantragen &rarr;</a>
-          </div>
-        </section>
-
-        <!-- Original Visual Infographic -->
-        <figure class="bg-white border border-brand-nude rounded-2xl p-3 shadow-sm">
-          <img src="/assets/skims-adventskalender-2026-uebersicht.png"
-               width="1200"
-               height="630"
-               alt="SKIMS Adventskalender 2026 Übersicht: 165 Euro Preis vs 18,50 Dollar Warenwert und 0 Teile Kleidung"
-               class="w-full rounded-xl">
-          <figcaption class="text-[11px] text-gray-500 mt-2 px-1">
-            Kompaktauswertung des SKIMS Accessories Adventskalenders 2026. <a href="/" class="underline font-semibold text-brand-accent">Switch to English Version &rarr;</a>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- Sidebar -->
       <aside class="lg:col-span-4 space-y-4">
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
-          <h3 class="font-bold text-sm text-brand-charcoal mb-3 flex items-center justify-between">
-            <span>Globale Preisübersicht 2026</span>
-            <span class="text-xs font-normal text-gray-400 font-mono">EU / US / UK</span>
+        <div class="aw-card p-5">
+          <span class="aw-kicker">Preise &amp; Verfügbarkeit</span>
+          <h3 class="text-lg text-brand-charcoal mb-3 flex items-center justify-between">
+            <span>Globale Preisübersicht</span>
+            <span class="text-[11px] font-mono text-gray-400">EU / US / UK</span>
           </h3>
           <ul class="text-xs space-y-2.5">
-            <li class="flex justify-between items-center py-1 border-b border-gray-100">
+            <li class="flex justify-between items-center py-1.5 border-b border-gray-100">
               <span class="text-gray-600 flex items-center gap-2"><span class="bg-brand-cream border border-brand-nude text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-brand-charcoal">DE</span> Deutschland &amp; EU:</span>
               <span class="font-bold font-mono text-brand-charcoal">165,00 €+ EUR</span>
             </li>
-            <li class="flex justify-between items-center py-1 border-b border-gray-100">
+            <li class="flex justify-between items-center py-1.5 border-b border-gray-100">
               <span class="text-gray-600 flex items-center gap-2"><span class="bg-brand-cream border border-brand-nude text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-brand-charcoal">US</span> USA (UVP):</span>
               <span class="font-bold font-mono text-brand-charcoal">148,00 $ USD</span>
             </li>
-            <li class="flex justify-between items-center py-1 border-b border-gray-100">
+            <li class="flex justify-between items-center py-1.5 border-b border-gray-100">
               <span class="text-gray-600 flex items-center gap-2"><span class="bg-brand-cream border border-brand-nude text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-brand-charcoal">UK</span> Großbritannien:</span>
               <span class="font-bold font-mono text-brand-charcoal">158,00 £ GBP</span>
             </li>
-            <li class="flex justify-between items-center py-1">
+            <li class="flex justify-between items-center py-1.5">
               <span class="text-gray-600 flex items-center gap-2"><span class="bg-brand-cream border border-brand-nude text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-brand-charcoal">CA</span> Kanada (inkl. Zoll):</span>
               <span class="font-bold font-mono text-red-600">276,00 $ CAD</span>
             </li>
@@ -327,87 +357,56 @@
           </p>
         </div>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
+        <div class="aw-panel p-5">
           <h3 class="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">Direkt zu den Bereichen</h3>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <a href="#contents-breakdown" class="bg-brand-cream hover:bg-brand-nude px-2 py-1 rounded text-gray-700 transition">12 Türchen Inhalt</a>
-            <a href="#calculator" class="bg-brand-cream hover:bg-brand-nude px-2 py-1 rounded text-gray-700 transition">Preis pro Teil</a>
-            <a href="#what-people-say" class="bg-brand-cream hover:bg-brand-nude px-2 py-1 rounded text-gray-700 transition">TikTok &amp; Reddit Kritik</a>
-            <a href="#unboxing-sim" class="bg-brand-cream hover:bg-brand-nude px-2 py-1 rounded text-gray-700 transition">Unboxing Simulator</a>
-            <a href="#refund-center" class="bg-red-50 text-red-700 hover:bg-red-100 px-2 py-1 rounded font-semibold transition">Erstattung anfordern</a>
+            <a href="#contents-breakdown" class="bg-brand-cream hover:bg-brand-nude px-2.5 py-1 rounded-full text-gray-700 border border-brand-nude transition">12 Türchen Inhalt</a>
+            <a href="#calculator" class="bg-brand-cream hover:bg-brand-nude px-2.5 py-1 rounded-full text-gray-700 border border-brand-nude transition">Preis pro Teil</a>
+            <a href="#what-people-say" class="bg-brand-cream hover:bg-brand-nude px-2.5 py-1 rounded-full text-gray-700 border border-brand-nude transition">TikTok &amp; Reddit Kritik</a>
+            <a href="#alternatives-de" class="bg-green-50 text-green-700 hover:bg-brand-nude px-2.5 py-1 rounded-full font-semibold border border-green-200 transition">Amazon.de Alternativen</a>
+            <a href="#refund-center" class="bg-red-50 text-red-700 hover:bg-red-100 px-2.5 py-1 rounded-full font-semibold border border-red-200 transition">Erstattung</a>
           </div>
         </div>
       </aside>
-    </div>
-
-    <!-- Interactive Simulator -->
-    <section id="unboxing-sim" class="bg-white border-2 border-brand-charcoal rounded-3xl p-6 md:p-8 mb-14 shadow-lg">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-accent block mb-1">🎮 Interaktives Tool</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-charcoal">
-            Virtueller 12-Türchen Unboxing-Simulator
-          </h2>
-          <p class="text-xs md:text-sm text-gray-600 mt-1">
-            Klicke auf jedes Türchen, um den tatsächlichen Inhalt und das Defizit gegenüber dem Kaufpreis von 148 $ (~165 €) zu sehen.
-          </p>
-        </div>
-        <div class="mt-4 md:mt-0 flex gap-2">
-          <button type="button" onclick="openAllDoors()" class="bg-brand-charcoal hover:bg-black text-white text-xs font-bold px-3 py-2 rounded-lg transition">
-            Alle öffnen
-          </button>
-          <button type="button" onclick="resetDoors()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold px-3 py-2 rounded-lg transition">
-            Zurücksetzen
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-brand-cream p-4 rounded-xl border border-brand-nude mb-6 text-center text-xs">
-        <div>
-          <span class="text-gray-500 block">Geöffnete Türchen:</span>
-          <span id="doorsCount" class="font-extrabold text-brand-charcoal text-base">0 / 12</span>
-        </div>
-        <div>
-          <span class="text-gray-500 block">Geschätzter Warenwert:</span>
-          <span id="revealedValue" class="font-extrabold text-red-600 text-base">$0.00</span>
-        </div>
-        <div>
-          <span class="text-gray-500 block">Kleidung gefunden:</span>
-          <span class="font-extrabold text-red-600 text-base">0 (Null)</span>
-        </div>
-        <div>
-          <span class="text-gray-500 block">Differenz zu $148:</span>
-          <span id="priceDeficit" class="font-extrabold text-brand-charcoal text-base">-$148.00</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" id="doorsGrid"></div>
     </section>
 
-    <!-- Social Buzz -->
-    <section id="what-people-say" class="bg-white border border-brand-nude rounded-2xl p-6 mb-12 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
+    <!-- Social Buzz (Parchment Notes) -->
+    <section id="what-people-say" class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6">
         <div>
-          <h2 class="text-xl md:text-2xl font-extrabold text-brand-charcoal">
+          <span class="aw-kicker">Community-Stimmen</span>
+          <h2 class="text-2xl md:text-3xl text-brand-charcoal">
             Stimmen aus der Community (TikTok &amp; Reddit)
           </h2>
-          <p class="text-xs text-gray-500 mt-1">Repräsentative Reaktionen aus viralen #skimsadventcalendar Unboxings.</p>
+          <p class="text-xs md:text-sm text-gray-600 mt-1">Repräsentative Reaktionen aus viralen #skimsadventcalendar Unboxings.</p>
         </div>
-        <span class="text-xs font-mono bg-red-100 text-red-800 font-bold px-3 py-1 rounded-full mt-2 sm:mt-0">Stark negative Resonanz</span>
+        <span class="text-xs font-mono bg-red-100 text-red-800 font-bold px-3.5 py-1.5 rounded-full mt-3 sm:mt-0 border border-red-200">Stark negative Resonanz</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <blockquote class="bg-brand-cream/60 p-4 rounded-xl border border-brand-nude text-xs leading-relaxed">
-          <p class="text-gray-700 italic mb-2">„Ich habe inklusive Zoll 276 CAD bezahlt – und hinter Türchen 4 war buchstäblich ein zusammengenähtes BH-Träger-Stirnband.“</p>
-          <cite class="not-italic font-bold text-brand-charcoal block">— Käufer-Reaktion auf TikTok</cite>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <blockquote class="aw-note p-5 text-xs md:text-sm leading-relaxed">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="aw-tag">01</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent">TikTok Review</span>
+          </div>
+          <p class="text-gray-800 italic mb-3">„Ich habe inklusive Zoll 276 CAD bezahlt – und hinter Türchen 4 war buchstäblich ein zusammengenähtes BH-Träger-Stirnband.“</p>
+          <cite class="not-italic font-bold text-brand-charcoal block text-xs">— Käufer-Reaktion auf TikTok</cite>
         </blockquote>
-        <blockquote class="bg-brand-cream/60 p-4 rounded-xl border border-brand-nude text-xs leading-relaxed">
-          <p class="text-gray-700 italic mb-2">„Das ist wie günstige PR-Werbegeschenke aus dem Lager, mit einem SKIMS-Logo bedruckt und für 148 Dollar als Luxusbox verkauft.“</p>
-          <cite class="not-italic font-bold text-brand-charcoal block">— Reddit-Diskussion (r/popculturechat)</cite>
+        <blockquote class="aw-note p-5 text-xs md:text-sm leading-relaxed">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="aw-tag">02</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent">Reddit Thread</span>
+          </div>
+          <p class="text-gray-800 italic mb-3">„Das ist wie günstige PR-Werbegeschenke aus dem Lager, mit einem SKIMS-Logo bedruckt und für 148 Dollar als Luxusbox verkauft.“</p>
+          <cite class="not-italic font-bold text-brand-charcoal block text-xs">— Reddit-Diskussion (r/popculturechat)</cite>
         </blockquote>
-        <blockquote class="bg-brand-cream/60 p-4 rounded-xl border border-brand-nude text-xs leading-relaxed">
-          <p class="text-gray-700 italic mb-2">„Nur Haargummis, dünne Klammern und ein Schaumstoff-Squishy. Für eine Shapewear-Marke völlig am Ziel vorbei.“</p>
-          <cite class="not-italic font-bold text-brand-charcoal block">— YouTube Fashion-Review</cite>
+        <blockquote class="aw-note p-5 text-xs md:text-sm leading-relaxed">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="aw-tag">03</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent">YouTube Kritik</span>
+          </div>
+          <p class="text-gray-800 italic mb-3">„Nur Haargummis, dünne Klammern und ein Schaumstoff-Squishy. Für eine Shapewear-Marke völlig am Ziel vorbei.“</p>
+          <cite class="not-italic font-bold text-brand-charcoal block text-xs">— YouTube Fashion-Review</cite>
         </blockquote>
       </div>
     </section>
@@ -655,8 +654,8 @@
     <!-- Amazon.de Curated Alternatives (tag=holidayboxlab-21) -->
     <section id="alternatives-de" class="mb-12">
       <div class="mb-6">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-green-700 block mb-1">💡 Bessere Alternativen (Sofort lieferbar)</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-brand-charcoal">
+        <span class="aw-kicker">Bessere Alternativen (Sofort lieferbar)</span>
+        <h2 class="text-2xl md:text-3xl text-brand-charcoal">
           Empfohlene Alternativen auf Amazon.de (statt 165 €+ auszugeben)
         </h2>
         <p class="text-xs text-gray-500 mt-1">
@@ -665,41 +664,50 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div class="aw-card p-5 flex flex-col justify-between">
           <div>
-            <span class="bg-green-100 text-green-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded">Preis-Tipp (~15 €)</span>
-            <h3 class="text-lg font-extrabold text-brand-charcoal mt-2 mb-2">Satin-Scrunchies &amp; Haarklammern Geschenkset</h3>
-            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-green-100 text-green-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">Preis-Tipp (~15 €)</span>
+              <span class="aw-tag">01</span>
+            </div>
+            <h3 class="text-lg text-brand-charcoal mb-2">Satin-Scrunchies &amp; Haarklammern Geschenkset</h3>
+            <p class="text-xs md:text-sm text-gray-600 leading-relaxed mb-4">
               Genau die neutralen Nude-/Braun-Töne, Haarklammern und Satin-Haargummis wie in der SKIMS-Box — für rund <strong>12–18 €</strong> statt 165 €+.
             </p>
           </div>
-          <a href="https://www.amazon.de/s?k=satin+scrunchies+haarklammern+set+nude&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="bg-brand-charcoal hover:bg-black text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center transition block">
+          <a href="https://www.amazon.de/s?k=satin+scrunchies+haarklammern+set+nude&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-green w-full text-center">
             Preis auf Amazon.de prüfen &rarr;
           </a>
         </div>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div class="aw-card p-5 flex flex-col justify-between">
           <div>
-            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded">Bestseller 24 Türchen</span>
-            <h3 class="text-lg font-extrabold text-brand-charcoal mt-2 mb-2">Rituals Adventskalender (24 Wellness-Überraschungen)</h3>
-            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-amber-100 text-amber-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">Bestseller 24 Türchen</span>
+              <span class="aw-tag">02</span>
+            </div>
+            <h3 class="text-lg text-brand-charcoal mb-2">Rituals Adventskalender (24 Wellness-Überraschungen)</h3>
+            <p class="text-xs md:text-sm text-gray-600 leading-relaxed mb-4">
               Doppelt so viele Türchen mit Duschschaum, Duftkerzen und Körperpflege — günstiger als SKIMS und mit echtem Alltagsnutzen.
             </p>
           </div>
-          <a href="https://www.amazon.de/s?k=Rituals+Adventskalender&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="bg-brand-accent hover:bg-red-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center transition block">
+          <a href="https://www.amazon.de/s?k=Rituals+Adventskalender&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-red w-full text-center">
             Rituals auf Amazon.de ansehen &rarr;
           </a>
         </div>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div class="aw-card p-5 flex flex-col justify-between">
           <div>
-            <span class="bg-blue-100 text-blue-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded">Cozy Lounge Set (~25–40 €)</span>
-            <h3 class="text-lg font-extrabold text-brand-charcoal mt-2 mb-2">Seiden-Schlafmaske &amp; Kuschelsocken Geschenkset</h3>
-            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-blue-100 text-blue-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">Cozy Lounge Set (~25–40 €)</span>
+              <span class="aw-tag">03</span>
+            </div>
+            <h3 class="text-lg text-brand-charcoal mb-2">Seiden-Schlafmaske &amp; Kuschelsocken Geschenkset</h3>
+            <p class="text-xs md:text-sm text-gray-600 leading-relaxed mb-4">
               Für echtes SKIMS Soft-Lounge-Feeling: Maulbeerseiden-Schlafmaske, Plüschsocken und Lippenpflege zum Bruchteil des Preises.
             </p>
           </div>
-          <a href="https://www.amazon.de/s?k=seide+schlafmaske+kuschelsocken+geschenkset&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center transition block">
+          <a href="https://www.amazon.de/s?k=seide+schlafmaske+kuschelsocken+geschenkset&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-gold w-full text-center">
             Sets auf Amazon.de entdecken &rarr;
           </a>
         </div>
@@ -707,52 +715,52 @@
     </section>
 
     <!-- Refund Center -->
-    <section id="refund-center" class="bg-gradient-to-r from-red-50 via-orange-50 to-amber-50 border-2 border-red-300 rounded-3xl p-6 md:p-8 mb-12 shadow-sm">
+    <section id="refund-center" class="aw-panel p-6 md:p-8 mb-12">
       <div class="max-w-3xl">
-        <span class="text-xs font-black uppercase tracking-wider text-red-700 block mb-1">🛠️ Käufer-Hilfe</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-brand-charcoal mb-2">
+        <span class="aw-kicker">Käufer-Hilfe</span>
+        <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-2">
           100 % Rückerstattung oder 150 $ Guthaben von SKIMS anfordern
         </h2>
         <p class="text-xs md:text-sm text-gray-700 mb-6">
           Der Support unter <code>help@skims.com</code> bearbeitet Erstattungen auf Englisch am schnellsten. Erstelle hier mit einem Klick deine fertige Anfrage:
         </p>
 
-        <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm space-y-4 text-xs md:text-sm">
+        <div class="bg-white p-5 rounded-2xl border border-brand-nude shadow-sm space-y-4 text-xs md:text-sm">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label for="orderNum" class="block font-bold text-gray-700 mb-1">Deine Bestellnummer:</label>
-              <input type="text" id="orderNum" placeholder="z. B. SK-1234567" class="w-full bg-brand-cream border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              <input type="text" id="orderNum" placeholder="z. B. SK-1234567" class="w-full bg-brand-cream border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
             </div>
             <div>
               <label for="customerName" class="block font-bold text-gray-700 mb-1">Dein vollständiger Name:</label>
-              <input type="text" id="customerName" placeholder="z. B. Anna Müller" class="w-full bg-brand-cream border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
+              <input type="text" id="customerName" placeholder="z. B. Anna Müller" class="w-full bg-brand-cream border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
             </div>
           </div>
 
           <div>
             <span class="block font-bold text-gray-700 mb-1">Gewünschte Entschädigung:</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center gap-2 p-2.5 border rounded-lg cursor-pointer bg-brand-cream/50 hover:bg-brand-cream">
+              <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer bg-brand-cream/60 hover:bg-brand-cream">
                 <input type="radio" name="compChoice" value="refund" checked class="accent-brand-accent">
                 <span class="text-xs font-semibold text-gray-800">100 % Geld zurück (Rücksendung)</span>
               </label>
-              <label class="flex items-center gap-2 p-2.5 border rounded-lg cursor-pointer bg-brand-cream/50 hover:bg-brand-cream">
+              <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer bg-brand-cream/60 hover:bg-brand-cream">
                 <input type="radio" name="compChoice" value="credit" class="accent-brand-accent">
                 <span class="text-xs font-semibold text-gray-800">150 $ SKIMS Store-Guthaben</span>
               </label>
             </div>
           </div>
 
-          <div class="bg-gray-50 p-3 rounded-xl border border-gray-200">
+          <div class="aw-note p-4">
             <span class="text-[11px] font-bold text-gray-500 uppercase block mb-1">E-Mail-Vorlage (für SKIMS Support):</span>
             <pre id="emailPreview" class="text-xs text-gray-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
           </div>
 
           <div class="flex flex-wrap gap-2 pt-2">
-            <button type="button" onclick="copyEmailTemplate()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+            <button type="button" onclick="copyEmailTemplate()" class="aw-btn-red">
               <span>📋 Vorlage kopieren</span>
             </button>
-            <a id="mailtoLink" href="mailto:help@skims.com" class="bg-brand-charcoal hover:bg-black text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5">
+            <a id="mailtoLink" href="mailto:help@skims.com" class="aw-btn-paper">
               <span>✉️ In Mail-App öffnen</span>
             </a>
           </div>
@@ -761,112 +769,121 @@
     </section>
 
     <!-- $148 vs $450 Edition Clarification -->
-    <section class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-12 shadow-sm">
-      <h2 class="text-xl font-extrabold text-amber-900 mb-2">Warum sieht man bei Google manchmal 450 $ statt 148 $?</h2>
-      <p class="text-xs md:text-sm text-amber-900 leading-relaxed mb-3">
-        SKIMS hat zwei völlig unterschiedliche Adventskalender veröffentlicht: den teuren <strong>450-$ Panty-Adventskalender</strong> mit <strong>25 echten Slips</strong> (Fits Everybody, Cotton Jersey &amp; Stretch Lace — ca. 18 $ pro Slip) und den hier getesteten <strong>148-$ / 165-€+ Accessories-Adventskalender</strong> mit 12 Türchen voller Haargummis und Schlüsselanhänger.
-      </p>
-      <div class="flex flex-wrap gap-3 text-xs font-bold">
-        <a href="/vs-panty/" class="underline text-brand-accent">Ausführlicher Vergleich: 148 $ vs. 450 $ (EN) &rarr;</a>
-        <a href="/alternatives/" class="underline text-green-700">Bessere Alternativen ansehen (EN) &rarr;</a>
+    <section class="aw-card p-6 mb-12">
+      <div class="flex items-start gap-3">
+        <span class="aw-tag">!</span>
+        <div>
+          <h2 class="text-xl text-amber-900 mb-2">Warum sieht man bei Google manchmal 450 $ statt 148 $?</h2>
+          <p class="text-xs md:text-sm text-gray-700 leading-relaxed mb-3">
+            SKIMS hat zwei völlig unterschiedliche Adventskalender veröffentlicht: den teuren <strong>450-$ Panty-Adventskalender</strong> mit <strong>25 echten Slips</strong> (Fits Everybody, Cotton Jersey &amp; Stretch Lace — ca. 18 $ pro Slip) und den hier getesteten <strong>148-$ / 165-€+ Accessories-Adventskalender</strong> mit 12 Türchen voller Haargummis und Schlüsselanhänger.
+          </p>
+          <div class="flex flex-wrap gap-3 text-xs font-bold">
+            <a href="/vs-panty/" class="underline text-brand-accent">Ausführlicher Vergleich: 148 $ vs. 450 $ (EN) &rarr;</a>
+            <a href="/alternatives/" class="underline text-green-700">Bessere Alternativen ansehen (EN) &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- FAQ Section (Parchment Accordions) -->
     <section id="faq" class="mb-12">
       <div class="mb-6">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-brand-charcoal">
+        <span class="aw-kicker">Faktencheck 2026</span>
+        <h2 class="text-2xl md:text-3xl text-brand-charcoal">
           Häufige Fragen zum SKIMS Adventskalender 2026
         </h2>
-        <p class="text-xs text-gray-500 mt-1">Geprüfte Antworten zu Preis, Inhalt und Rückgabe.</p>
+        <p class="text-xs md:text-sm text-gray-500 mt-1">Geprüfte Antworten zu Preis, Inhalt und Rückgabe.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
-          <h3 class="font-bold text-brand-charcoal mb-2">Was kostet der SKIMS Adventskalender 2026?</h3>
-          <p class="text-gray-600 leading-relaxed">
+      <div class="aw-faq grid grid-cols-1 md:grid-cols-2 gap-4">
+        <details open>
+          <summary>Was kostet der SKIMS Adventskalender 2026?</summary>
+          <p>
             In den USA kostete der Kalender 148 $ USD, in Großbritannien 158 £ GBP. In Deutschland und der EU lag der Endpreis inkl. Versand meist bei über 165 € EUR.
           </p>
-        </div>
+        </details>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
-          <h3 class="font-bold text-brand-charcoal mb-2">Ist im SKIMS Adventskalender Kleidung enthalten?</h3>
-          <p class="text-gray-600 leading-relaxed">
+        <details open>
+          <summary>Ist im SKIMS Adventskalender Kleidung enthalten?</summary>
+          <p>
             Nein. Alle 12 Türchen enthalten nur Haar-Accessoires, drei Schlüsselanhänger, ein Band und ein kleines Anti-Stress-Toy. Shapewear oder Loungewear sind nicht dabei.
           </p>
-        </div>
+        </details>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
-          <h3 class="font-bold text-brand-charcoal mb-2">Wie reagiert SKIMS auf die Beschwerden?</h3>
-          <p class="text-gray-600 leading-relaxed">
+        <details>
+          <summary>Wie reagiert SKIMS auf die Beschwerden?</summary>
+          <p>
             SKIMS hat eingeräumt, dass die Box nicht den Erwartungen entsprach, und bietet betroffenen Kunden eine 100-%-Erstattung gegen kostenlose Rücksendung oder 150 $ Store-Guthaben an.
           </p>
-        </div>
+        </details>
 
-        <div class="bg-white border border-brand-nude rounded-2xl p-5 shadow-sm">
-          <h3 class="font-bold text-brand-charcoal mb-2">Wo kann man den SKIMS Adventskalender 2026 noch kaufen?</h3>
-          <p class="text-gray-600 leading-relaxed">
+        <details>
+          <summary>Wo kann man den SKIMS Adventskalender 2026 noch kaufen?</summary>
+          <p>
             Im offiziellen SKIMS-Onlineshop wurde der <strong>SKIMS Adventskalender</strong> nach der Kritikwelle entfernt. Einzelne Restboxen auf eBay oder Vinted kosten oft über 180 € – angesichts der 12 Haar-Accessoires (~18,50 $ Wert) lohnt sich der Kauf nicht.
           </p>
-        </div>
+        </details>
       </div>
     </section>
 
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-brand-charcoal text-white text-xs px-4 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition duration-300 z-50 flex items-center gap-2">
+  <div id="toast" class="fixed bottom-5 right-5 bg-brand-charcoal text-white text-xs px-4 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition duration-300 z-50 flex items-center gap-2 border border-amber-200">
     <span>✅</span> <span id="toastMsg">Vorlage in die Zwischenablage kopiert!</span>
   </div>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-brand-nude py-8 text-center text-xs text-gray-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-2">
+  <!-- Midnight Footer -->
+  <footer class="aw-foot text-center text-xs">
+    <div class="max-w-6xl mx-auto space-y-2.5">
+      <p class="font-serif text-base text-white font-bold">Holiday Box Truth Lab</p>
       <p><strong>Hinweis:</strong> Unabhängige Verbraucheranalyse zum SKIMS Adventskalender. Nicht verbunden mit SKIMS LLC oder Kim Kardashian.</p>
       <p>&copy; 2026 Holiday Box Truth Lab (Aktualisiert am 30. Nov 2026).</p>
-      <p>
-        <a href="/" class="underline hover:text-brand-charcoal font-semibold">English Version</a> |
-        <a href="/pl/" class="underline hover:text-brand-charcoal font-semibold">Polski (Kalendarz Adwentowy SKIMS)</a> |
-        <a href="/llms.txt" class="underline hover:text-brand-charcoal font-mono">/llms.txt</a> |
-        <a href="/sitemap.xml" class="underline hover:text-brand-charcoal font-mono">/sitemap.xml</a>
+      <p class="flex flex-wrap justify-center gap-3 pt-1">
+        <a href="/" class="underline font-semibold">English Version</a>
+        <a href="/pl/" class="underline font-semibold">Polski (Kalendarz Adwentowy SKIMS)</a>
+        <a href="/llms.txt" class="underline font-mono">/llms.txt</a>
+        <a href="/sitemap.xml" class="underline font-mono">/sitemap.xml</a>
       </p>
     </div>
   </footer>
 
   <script>
     const doorsData = [
-      { day: 1, name: "6x Satin-Scrunchies", cost: 2.50, tag: "Polyester-Satin" },
-      { day: 2, name: "6x SKIMS Haarnadeln", cost: 0.80, tag: "Drahtklammern" },
-      { day: 3, name: "SKIMS Logo-Anhänger", cost: 1.50, tag: "Gummi-Anhänger" },
-      { day: 4, name: "2x Stirnbänder", cost: 2.00, tag: "BH-Träger-Band" },
-      { day: 5, name: "2x Mini-Haarklammern", cost: 1.20, tag: "Plastikclips" },
-      { day: 6, name: "Plüsch-Spiegel-Anhänger", cost: 2.50, tag: "Taschenspiegel" },
-      { day: 7, name: "SKIMS Squishy-Figur", cost: 1.20, tag: "Schaumstoff-Toy" },
-      { day: 8, name: "Mini-Kamm-Anhänger", cost: 1.00, tag: "Plastikkamm" },
-      { day: 9, name: "Geschenkband-Anhänger", cost: 0.80, tag: "Stoffband" },
-      { day: 10, name: "3x Haargummis", cost: 0.40, tag: "Standard-Elastik" },
-      { day: 11, name: "Kunstperlen-Nadeln", cost: 2.60, tag: "Plastikperlen" },
-      { day: 12, name: "Metall-Clip-Set", cost: 2.00, tag: "Metallspangen" }
+      { day: 1, name: "6x Satin-Scrunchies", cost: 2.50, tag: "Polyester-Satin", theme: "red" },
+      { day: 2, name: "6x SKIMS Haarnadeln", cost: 0.80, tag: "Drahtklammern", theme: "green" },
+      { day: 3, name: "SKIMS Logo-Anhänger", cost: 1.50, tag: "Gummi-Anhänger", theme: "navy" },
+      { day: 4, name: "2x Stirnbänder", cost: 2.00, tag: "BH-Träger-Band", theme: "gold" },
+      { day: 5, name: "2x Mini-Haarklammern", cost: 1.20, tag: "Plastikclips", theme: "green" },
+      { day: 6, name: "Plüsch-Spiegel-Anhänger", cost: 2.50, tag: "Taschenspiegel", theme: "navy" },
+      { day: 7, name: "SKIMS Squishy-Figur", cost: 1.20, tag: "Schaumstoff-Toy", theme: "gold" },
+      { day: 8, name: "Mini-Kamm-Anhänger", cost: 1.00, tag: "Plastikkamm", theme: "red" },
+      { day: 9, name: "Geschenkband-Anhänger", cost: 0.80, tag: "Stoffband", theme: "navy" },
+      { day: 10, name: "3x Haargummis", cost: 0.40, tag: "Standard-Elastik", theme: "gold" },
+      { day: 11, name: "Kunstperlen-Nadeln", cost: 2.60, tag: "Plastikperlen", theme: "red" },
+      { day: 12, name: "Metall-Clip-Set", cost: 2.00, tag: "Metallspangen", theme: "green" }
     ];
 
     let openedDoors = new Set();
+    let lastOpenedDay = null;
     const doorsGrid = document.getElementById('doorsGrid');
+    const spotlightEl = document.getElementById('doorSpotlight');
 
     function renderDoors() {
       doorsGrid.innerHTML = doorsData.map(item => `
-        <div class="door-card h-36 cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : ''}" onclick="toggleDoor(${item.day})">
+        <div class="door-card cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : (item.day === 1 && openedDoors.size === 0 ? 'is-glow' : '')}" data-theme="${item.theme}" onclick="toggleDoor(${item.day})">
           <div class="door-inner w-full h-full relative">
-            <div class="door-front absolute inset-0 bg-brand-charcoal text-brand-cream border-2 border-brand-mocha rounded-xl flex flex-col items-center justify-center p-2 shadow hover:bg-black transition">
-              <span class="text-2xl font-black font-mono text-amber-300">#${item.day}</span>
-              <span class="text-[10px] uppercase font-bold tracking-wider text-gray-300 mt-1">Öffnen</span>
+            <div class="door-front absolute inset-0 flex flex-col items-center justify-center p-2">
+              <span class="door-num-badge">${item.day}</span>
+              <span class="text-[10px] uppercase font-bold tracking-wider mt-2 relative z-10 ${item.theme === 'gold' ? 'text-amber-900' : 'text-brand-cream'}">Öffnen</span>
             </div>
-            <div class="door-back absolute inset-0 bg-white border-2 border-red-200 rounded-xl p-2.5 flex flex-col justify-between text-left shadow-inner">
+            <div class="door-back absolute inset-0 p-2.5 flex flex-col justify-between text-left">
               <div>
                 <span class="text-[9px] font-bold uppercase bg-red-100 text-red-700 px-1.5 py-0.5 rounded font-mono">Tag ${item.day}</span>
-                <h4 class="text-xs font-extrabold text-brand-charcoal line-clamp-2 mt-1">${item.name}</h4>
+                <h4 class="text-xs font-bold text-brand-charcoal line-clamp-2 mt-1 leading-tight">${item.name}</h4>
               </div>
               <div>
-                <span class="text-[10px] text-gray-400 block">Wert ca.: <strong class="text-red-600 font-mono">$${item.cost.toFixed(2)}</strong></span>
+                <span class="text-[10px] text-gray-500 block">Wert ca.: <strong class="text-red-600 font-mono">$${item.cost.toFixed(2)}</strong></span>
                 <span class="text-[9px] text-gray-500 font-medium block truncate">${item.tag}</span>
               </div>
             </div>
@@ -877,18 +894,25 @@
     }
 
     function toggleDoor(day) {
-      if (openedDoors.has(day)) openedDoors.delete(day);
-      else openedDoors.add(day);
+      if (openedDoors.has(day)) {
+        openedDoors.delete(day);
+        if (lastOpenedDay === day) lastOpenedDay = null;
+      } else {
+        openedDoors.add(day);
+        lastOpenedDay = day;
+      }
       renderDoors();
     }
 
     function openAllDoors() {
       doorsData.forEach(d => openedDoors.add(d.day));
+      lastOpenedDay = 12;
       renderDoors();
     }
 
     function resetDoors() {
       openedDoors.clear();
+      lastOpenedDay = null;
       renderDoors();
     }
 
@@ -903,6 +927,15 @@
       document.getElementById('revealedValue').textContent = `$${totalRevealed.toFixed(2)}`;
       const deficit = totalRevealed - 148;
       document.getElementById('priceDeficit').textContent = `${deficit >= 0 ? '+' : '-'}$${Math.abs(deficit).toFixed(2)}`;
+
+      if (lastOpenedDay) {
+        const picked = doorsData.find(d => d.day === lastOpenedDay);
+        if (picked) {
+          spotlightEl.innerHTML = `<strong>Türchen #${picked.day} geöffnet:</strong> ${picked.name} — geschätzter Wert <strong>$${picked.cost.toFixed(2)}</strong> (${picked.tag}). 0 Teile Kleidung.`;
+          return;
+        }
+      }
+      spotlightEl.innerHTML = `<strong>Fazit: Keine Kaufempfehlung.</strong> Hinter allen 12 Türchen stecken nur Haar-Accessoires, drei Schlüsselanhänger und ein Schaumstoff-Toy – keinerlei Kleidung.`;
     }
 
     const priceInput = document.getElementById('inputPrice');
