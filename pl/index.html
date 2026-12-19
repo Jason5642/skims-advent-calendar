@@ -187,6 +187,7 @@
 
       <nav class="aw-nav hidden lg:flex items-center space-x-5 whitespace-nowrap">
         <a href="#unboxing-sim">12 Okienek</a>
+        <a href="#mini-game" class="text-amber-300">Mini-Gra 690 zł</a>
         <a href="#contents-breakdown">Zawartość</a>
         <a href="#calculator">Kalkulator</a>
         <a href="#comparison">Porównanie</a>
@@ -374,6 +375,92 @@
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- Interaktywna Mini-Gra: Czy odzyskasz 690 zł? -->
+    <section id="mini-game" class="mb-12 aw-card p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="aw-kicker">Mini-Gra · Wyzwanie 20 sekund</span>
+          <h2 class="text-2xl md:text-3xl text-brand-charcoal">
+            Czy odzyskasz 690 zł? (Ucieknij przed gumkami!)
+          </h2>
+          <p class="text-xs md:text-sm text-gray-600 mt-1">
+            Przesuwaj pudełko myszką, palcem lub strzałkami: łap rzadkie <strong>Body (+280 zł)</strong> &amp; <strong>Majtki (+75 zł)</strong> i unikaj <strong>opasek z ramiączek (-50 zł)</strong> oraz <strong>cła (-80 zł)</strong>!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] shrink-0">
+          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-full border border-amber-200">✨ Body +280 zł</span>
+          <span class="bg-green-100 text-green-800 font-bold px-2.5 py-1 rounded-full border border-green-200">🎀 Scrunchie +10 zł</span>
+          <span class="bg-red-100 text-red-800 font-bold px-2.5 py-1 rounded-full border border-red-200">⚠️ Opaska -50 zł</span>
+        </div>
+      </div>
+
+      <div class="aw-arcade-frame">
+        <div class="aw-arcade-hud">
+          <div class="flex items-center gap-3">
+            <span>Łup: <strong id="gameScore" class="font-mono text-amber-300 text-sm">0 zł</strong> <span class="text-gray-300">/ 690 zł</span></span>
+            <div class="aw-meter-track hidden sm:flex" aria-hidden="true">
+              <div id="gameMeter" class="aw-meter-fill"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 font-mono">
+            <span>Czas: <strong id="gameTimer" class="text-white">20.0s</strong></span>
+            <span>Rekord: <strong id="gameBest" class="text-amber-300">0 zł</strong></span>
+          </div>
+        </div>
+
+        <div class="aw-canvas-wrap">
+          <canvas id="skimsGameCanvas" width="640" height="360"></canvas>
+
+          <div id="gameStartOverlay" class="aw-game-overlay">
+            <div class="aw-game-modal space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">20-Sekundowy Unboxing</span>
+              <h3 class="font-serif text-xl md:text-2xl text-brand-charcoal">Czy wyjdziesz na zero z 690 zł?</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">
+                W prawdziwym pudełku było tylko ok. 75 zł w gumkach do włosów. Złap prawdziwe ubrania zanim minie czas!
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-[11px]">
+                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-amber-800">👗 +280 zł</strong><span class="text-gray-600">Body</span></div>
+                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-green-700">🎀 +10 zł</strong><span class="text-gray-600">Gumka</span></div>
+                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-red-600">🪢 -50 zł</strong><span class="text-gray-600">Ramiączko</span></div>
+              </div>
+              <button type="button" id="gameStartBtn" class="aw-btn-red w-full">Rozpocznij grę &rarr;</button>
+            </div>
+          </div>
+
+          <div id="gameEndOverlay" class="aw-game-overlay hidden">
+            <div class="aw-game-modal space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">Paragon Truth Lab</span>
+              <h3 id="gameRankTitle" class="font-serif text-xl text-brand-charcoal">Kolekcjoner Gumek</h3>
+              <div class="bg-white border border-brand-nude rounded-xl p-3 text-xs space-y-1 shadow-inner">
+                <div class="flex justify-between"><span>Zapłacona cena:</span><strong class="font-mono">690 zł</strong></div>
+                <div class="flex justify-between"><span>Wartość łupu:</span><strong id="gameFinalScore" class="font-mono text-brand-accent">0 zł</strong></div>
+                <div class="flex justify-between border-t border-gray-100 pt-1"><span>Bilans:</span><strong id="gameNetDiff" class="font-mono">-690 zł</strong></div>
+              </div>
+              <p id="gameSummaryLine" class="text-[11px] text-gray-600 leading-relaxed"></p>
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button type="button" id="gameReplayBtn" class="aw-btn-red grow">Zagraj ponownie</button>
+                <a href="https://www.amazon.pl/s?k=satynowe+gumki+do+wlosow+klamry+zestaw" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-green grow">
+                  Zestaw za 55 zł na Amazon.pl &rarr;
+                </a>
+              </div>
+              <div>
+                <a href="#refund-center" class="text-[11px] font-bold text-brand-accent underline">Lub złóż wniosek o 100% zwrotu &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-2.5 bg-brand-charcoal text-xs text-gray-300">
+          <span class="hidden sm:inline">Przesuwaj myszką, palcem lub strzałkami <code class="text-amber-300">&larr;</code> <code class="text-amber-300">&rarr;</code></span>
+          <span class="sm:hidden text-[11px]">Przesuń palcem lub kliknij:</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="gameLeftBtn" class="aw-pad-btn" aria-label="Lewo">&larr;</button>
+            <button type="button" id="gameRightBtn" class="aw-pad-btn" aria-label="Prawo">&rarr;</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Social Buzz (Parchment Notes) -->
@@ -1139,6 +1226,138 @@ ${name}`;
     initDoors();
     updateCalc();
     updateEmail();
+
+    /* Interaktywna mini-gra: Odzyskaj 690 zl */
+    (function () {
+      const canvas = document.getElementById('skimsGameCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 640, H = 360, TARGET = 690, DURATION = 20;
+
+      const scoreEl = document.getElementById('gameScore');
+      const meterEl = document.getElementById('gameMeter');
+      const timerEl = document.getElementById('gameTimer');
+      const bestEl = document.getElementById('gameBest');
+      const startOverlay = document.getElementById('gameStartOverlay');
+      const endOverlay = document.getElementById('gameEndOverlay');
+      const startBtn = document.getElementById('gameStartBtn');
+      const replayBtn = document.getElementById('gameReplayBtn');
+      const rankEl = document.getElementById('gameRankTitle');
+      const finalScoreEl = document.getElementById('gameFinalScore');
+      const netDiffEl = document.getElementById('gameNetDiff');
+      const summaryLineEl = document.getElementById('gameSummaryLine');
+      const leftBtn = document.getElementById('gameLeftBtn');
+      const rightBtn = document.getElementById('gameRightBtn');
+
+      let bestScore = parseFloat(localStorage.getItem('skimsGameBestPL') || '0');
+      bestEl.textContent = `${Math.round(bestScore)} zł`;
+
+      const ITEMS = [
+        { label: '+10zł', icon: '🎀', val: 10, kind: 'filler', weight: 22, speed: 150 },
+        { label: '+3zł', icon: '📎', val: 3, kind: 'filler', weight: 20, speed: 165 },
+        { label: '+5zł', icon: '🧽', val: 5, kind: 'filler', weight: 15, speed: 155 },
+        { label: '+6zł', icon: '🔑', val: 6, kind: 'filler', weight: 12, speed: 170 },
+        { label: '+280zł', icon: '👗', val: 280, kind: 'jackpot', weight: 8, speed: 225 },
+        { label: '+95zł', icon: '🕯️', val: 95, kind: 'jackpot', weight: 8, speed: 195 },
+        { label: '+75zł', icon: '👙', val: 75, kind: 'jackpot', weight: 9, speed: 185 },
+        { label: '-50zł', icon: '🪢', val: -50, kind: 'hazard', weight: 14, speed: 185 },
+        { label: '-80zł', icon: '📦', val: -80, kind: 'hazard', weight: 9, speed: 200 }
+      ];
+      const totalWeight = ITEMS.reduce((s, it) => s + it.weight, 0);
+      const snow = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 1.8, v: 18 + Math.random() * 26 }));
+
+      let state = 'idle', score = 0, timeLeft = DURATION, boxX = W / 2;
+      const boxW = 92, boxH = 38, boxY = H - 48;
+      let drops = [], popups = [], keys = { left: false, right: false }, spawnAccum = 0, shakeTime = 0, stats = { filler: 0, jackpot: 0, hazard: 0 }, lastTs = 0;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      function rRect(c, x, y, w, h, r) {
+        c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+      }
+      function pickItem() { let r = Math.random() * totalWeight; for (const it of ITEMS) { r -= it.weight; if (r <= 0) return it; } return ITEMS[0]; }
+      function spawnDrop() { const spec = pickItem(); drops.push({ ...spec, x: 28 + Math.random() * (W - 56), y: -26, vy: spec.speed + Math.random() * 35, rot: (Math.random() - 0.5) * 0.25 }); }
+      function updateHud() { scoreEl.textContent = `${Math.round(score)} zł`; timerEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`; meterEl.style.width = `${Math.min(100, Math.max(0, (score / TARGET) * 100))}%`; }
+
+      function startGame() {
+        state = 'playing'; score = 0; timeLeft = DURATION; drops = []; popups = []; stats = { filler: 0, jackpot: 0, hazard: 0 };
+        spawnAccum = 0; shakeTime = 0; boxX = W / 2; canvas.style.touchAction = 'none';
+        startOverlay.classList.add('hidden'); endOverlay.classList.add('hidden'); updateHud(); lastTs = performance.now();
+      }
+      function endGame() {
+        state = 'ended'; canvas.style.touchAction = 'pan-y';
+        if (score > bestScore) { bestScore = score; localStorage.setItem('skimsGameBestPL', String(Math.round(bestScore))); bestEl.textContent = `${Math.round(bestScore)} zł`; }
+        const diff = score - TARGET;
+        finalScoreEl.textContent = `${Math.round(score)} zł`;
+        netDiffEl.textContent = `${diff >= 0 ? '+' : '-'}${Math.abs(Math.round(diff))} zł`;
+        netDiffEl.style.color = diff >= 0 ? '#185b3a' : '#9d1f36';
+        rankEl.textContent = score >= TARGET ? 'Mistrz Oszczędności!' : (score >= 400 ? 'Prawie się udało!' : (score >= 100 ? 'Kolekcjoner Gumek' : 'Realistyczny Box 75 zł'));
+        summaryLineEl.textContent = `Złapano: ${stats.jackpot}x prawdziwa odzież/SPA, ${stats.filler}x akcesoria, ${stats.hazard}x opaska/cło.`;
+        endOverlay.classList.remove('hidden');
+      }
+      function setPointerX(clientX) { const rect = canvas.getBoundingClientRect(); boxX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, ((clientX - rect.left) / rect.width) * W)); }
+      canvas.addEventListener('mousemove', e => { if (state === 'playing') setPointerX(e.clientX); });
+      canvas.addEventListener('touchstart', e => { if (state === 'playing' && e.touches[0]) { e.preventDefault(); setPointerX(e.touches[0].clientX); } }, { passive: false });
+      canvas.addEventListener('touchmove', e => { if (state === 'playing' && e.touches[0]) { e.preventDefault(); setPointerX(e.touches[0].clientX); } }, { passive: false });
+      window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true; });
+      window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false; });
+      function bindHold(btn, dir) { if (!btn) return; const on = e => { e.preventDefault(); keys[dir] = true; }; const off = () => { keys[dir] = false; }; btn.addEventListener('mousedown', on); btn.addEventListener('touchstart', on, { passive: false }); btn.addEventListener('mouseup', off); btn.addEventListener('mouseleave', off); btn.addEventListener('touchend', off); btn.addEventListener('touchcancel', off); }
+      bindHold(leftBtn, 'left'); bindHold(rightBtn, 'right');
+      startBtn.addEventListener('click', startGame); replayBtn.addEventListener('click', startGame);
+
+      function step(ts) {
+        const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000); lastTs = ts;
+        for (const s of snow) { s.y += s.v * dt; if (s.y > H) { s.y = -4; s.x = Math.random() * W; } }
+        if (state === 'playing') {
+          timeLeft -= dt;
+          if (timeLeft <= 0) { timeLeft = 0; updateHud(); endGame(); }
+          else {
+            if (keys.left) boxX -= 380 * dt; if (keys.right) boxX += 380 * dt;
+            boxX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, boxX));
+            spawnAccum += dt; if (spawnAccum >= 0.42) { spawnAccum = 0; spawnDrop(); }
+            if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+            for (let i = drops.length - 1; i >= 0; i--) {
+              const d = drops[i]; d.y += d.vy * dt;
+              if (Math.abs(d.x - boxX) < boxW * 0.56 && d.y > boxY - 12 && d.y < boxY + 26) {
+                score = Math.max(0, score + d.val); stats[d.kind]++; if (d.kind === 'hazard') shakeTime = 0.22;
+                popups.push({ x: d.x, y: boxY - 18, txt: d.label, color: d.kind === 'jackpot' ? '#f2c45a' : (d.kind === 'hazard' ? '#ff6b81' : '#fffaf0'), life: 0.75 });
+                drops.splice(i, 1); updateHud();
+              } else if (d.y > H + 30) drops.splice(i, 1);
+            }
+            for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 36 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+            updateHud();
+          }
+        }
+        ctx.save();
+        if (shakeTime > 0) ctx.translate((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 5);
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1d2c5c'); bg.addColorStop(1, '#101b3a');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (const s of snow) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+        for (const d of drops) {
+          ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+          ctx.fillStyle = d.kind === 'jackpot' ? 'rgba(242,196,90,0.22)' : (d.kind === 'hazard' ? 'rgba(226,64,90,0.28)' : 'rgba(255,250,240,0.14)');
+          ctx.strokeStyle = d.kind === 'jackpot' ? '#f2c45a' : (d.kind === 'hazard' ? '#f4687f' : '#dfd2bb'); ctx.lineWidth = 1.5;
+          rRect(ctx, -24, -18, 48, 38, 10); ctx.fill(); ctx.stroke();
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(d.icon, 0, -4);
+          ctx.font = '700 10px ui-monospace, monospace'; ctx.fillStyle = d.kind === 'jackpot' ? '#ffe7a3' : (d.kind === 'hazard' ? '#ffc2cc' : '#fffaf0'); ctx.fillText(d.label, 0, 12);
+          ctx.restore();
+        }
+        const bx = boxX - boxW / 2;
+        ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#d8c8a8'; ctx.lineWidth = 2;
+        rRect(ctx, bx, boxY, boxW, boxH, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e2405a'; ctx.fillRect(boxX - 5, boxY, 10, boxH); ctx.fillRect(bx, boxY + boxH / 2 - 4, boxW, 8);
+        ctx.fillStyle = '#2a2233'; ctx.font = '700 10px Fraunces, Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText('2026 BOX', boxX, boxY + boxH + 10);
+        for (const p of popups) { ctx.globalAlpha = Math.max(0, p.life / 0.75); ctx.font = '800 14px ui-monospace, monospace'; ctx.fillStyle = p.color; ctx.textAlign = 'center'; ctx.fillText(p.txt, p.x, p.y); ctx.globalAlpha = 1; }
+        ctx.restore();
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
   </script>
 </body>
 
