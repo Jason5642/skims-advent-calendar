@@ -186,8 +186,8 @@
       </a>
 
       <nav class="aw-nav hidden lg:flex items-center space-x-5 whitespace-nowrap">
-        <a href="#unboxing-sim">12-Türchen-Box</a>
-        <a href="#mini-game" class="text-amber-300">165 €-Spiel</a>
+        <a href="#unboxing-sim" onclick="switchHeroMode('box')">12-Türchen-Box</a>
+        <a href="#unboxing-sim" onclick="switchHeroMode('game', false)" class="is-highlight">165 €-Spiel</a>
         <a href="#contents-breakdown">Alle 12 Inhalte</a>
         <a href="#calculator">Preis-Rechner</a>
         <a href="#comparison">Vergleich</a>
@@ -199,8 +199,11 @@
       <div class="flex items-center gap-2 shrink-0">
         <a href="/" hreflang="en" class="aw-lang-pill" title="English Version">EN</a>
         <a href="/pl/" hreflang="pl" class="aw-lang-pill" title="Wersja polska">PL</a>
-        <a href="#refund-center" class="aw-btn-red whitespace-nowrap">
-          Erstattung anfordern
+        <button type="button" onclick="switchHeroMode('game', true)" class="aw-btn-gold aw-pulse-gold whitespace-nowrap">
+          🎮 165 €-Spiel
+        </button>
+        <a href="#refund-center" class="aw-btn-red whitespace-nowrap hidden lg:flex">
+          Erstattung
         </a>
       </div>
     </div>
@@ -232,25 +235,115 @@
         </p>
       </div>
 
+      <div id="challengeBanner" class="aw-challenge-banner hidden">
+        <span>⚔️ <strong>FREUNDE-CHALLENGE:</strong> Dein Freund hat <strong id="challengeTargetText" class="text-amber-300">0.00 €</strong> gerettet — schlägst du das in 20s?</span>
+        <button type="button" onclick="switchHeroMode('game', true)" class="aw-btn-gold py-1 px-3 text-xs">Annehmen &rarr;</button>
+      </div>
+
       <!-- Two-Column Interactive Advent Calendar Stage -->
       <div class="aw-stage" id="unboxing-sim">
 
-        <!-- Left: Fairy Lights + Walnut Wood & Burgundy Velvet Box -->
+        <!-- Left: Mode Tabs + Fairy Lights + Walnut Box OR 20s Arcade -->
         <div>
-          <div class="aw-lights" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="aw-stage-tabs" role="tablist">
+              <button type="button" id="tabBoxBtn" class="aw-tab-btn is-active" onclick="switchHeroMode('box')">
+                🎁 12-Türchen-Box
+              </button>
+              <button type="button" id="tabGameBtn" class="aw-tab-btn" onclick="switchHeroMode('game', false)">
+                🎮 165 €-Spiel <span class="aw-hot-dot">Play</span>
+              </button>
+            </div>
           </div>
 
-          <div class="aw-box" id="doorsGrid" aria-label="Virtueller 12-Türchen SKIMS Adventskalender"></div>
+          <div id="boxModePane">
+            <div class="aw-lights" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-gray-300 px-1">
-            <span>Klicke auf jedes Türchen #1–#12, um Inhalt &amp; geschätzten Wert zu enthüllen.</span>
-            <span class="font-mono text-amber-300">Stand: 2026</span>
+            <div class="aw-box" id="doorsGrid" aria-label="Virtueller 12-Türchen SKIMS Adventskalender"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-gray-300 px-1">
+              <span>Klicke auf jedes Türchen #1–#12, um Inhalt &amp; geschätzten Wert zu enthüllen.</span>
+              <span class="font-mono text-amber-300">Stand: 2026</span>
+            </div>
+          </div>
+
+          <div id="gameModePane" class="hidden">
+            <div id="mini-game" class="aw-arcade-frame">
+              <div class="aw-arcade-hud">
+                <div class="flex items-center gap-3">
+                  <span>Wert: <strong id="gameScore" class="font-mono text-amber-300 text-sm">0.00 €</strong> <span class="text-gray-300">/ 165 €</span></span>
+                  <div class="aw-meter-track hidden sm:flex" aria-hidden="true">
+                    <div id="gameMeter" class="aw-meter-fill"></div>
+                  </div>
+                  <span id="gameComboPill" class="hidden bg-amber-100 text-amber-900 font-mono text-[10px] font-bold px-2 py-0.5 rounded-full">🔥 x2</span>
+                </div>
+                <div class="flex items-center gap-4 font-mono">
+                  <span>Zeit: <strong id="gameTimer" class="text-white">20.0s</strong></span>
+                  <span>Rekord: <strong id="gameBest" class="text-amber-300">0.00 €</strong></span>
+                </div>
+              </div>
+
+              <div class="aw-canvas-wrap">
+                <canvas id="skimsGameCanvas" width="640" height="360"></canvas>
+
+                <div id="gameStartOverlay" class="aw-game-overlay">
+                  <div class="aw-game-modal space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">20-Sekunden-Challenge</span>
+                    <h3 class="font-serif text-xl md:text-2xl text-brand-charcoal">Holst du die 165 € wieder rein?</h3>
+                    <p id="gameChallengeHint" class="text-xs text-gray-600 leading-relaxed">
+                      Im echten Kalender stecken nur ~18 € Haarschmuck. Fange echte Bodysuits (+68 €) &amp; weiche BH-Trägern (-12 €) aus!
+                    </p>
+                    <div class="grid grid-cols-3 gap-2 text-[11px]">
+                      <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-amber-800">👗 +68 €</strong><span class="text-gray-600">Bodysuit</span></div>
+                      <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-green-700">🎀 +2,50 €</strong><span class="text-gray-600">Combo-Boost</span></div>
+                      <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-red-600">🪢 -12 €</strong><span class="text-gray-600">BH-Träger</span></div>
+                    </div>
+                    <button type="button" id="gameStartBtn" class="aw-btn-red w-full">Challenge starten &rarr;</button>
+                  </div>
+                </div>
+
+                <div id="gameEndOverlay" class="aw-game-overlay hidden">
+                  <div class="aw-game-modal space-y-2.5">
+                    <div>
+                      <span id="gamePercentilePill" class="aw-percentile-pill">Besser als 76 % der Käufer</span>
+                    </div>
+                    <h3 id="gameRankTitle" class="font-serif text-xl text-brand-charcoal">Scrunchie-Sammler</h3>
+                    <div class="bg-white border border-brand-nude rounded-xl p-2.5 text-xs space-y-1 shadow-inner">
+                      <div class="flex justify-between"><span>Bezahlter Preis:</span><strong class="font-mono">165.00 €</strong></div>
+                      <div class="flex justify-between"><span>Erbeuteter Wert:</span><strong id="gameFinalScore" class="font-mono text-brand-accent">0.00 €</strong></div>
+                      <div class="flex justify-between border-t border-gray-100 pt-1"><span>Bilanz:</span><strong id="gameNetDiff" class="font-mono">-165.00 €</strong></div>
+                    </div>
+                    <p id="gameSummaryLine" class="text-[11px] text-gray-700 leading-relaxed font-medium"></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <button type="button" id="gameShareBtn" class="aw-btn-gold w-full text-xs">⚔️ Freunde fordern</button>
+                      <button type="button" id="gameCardBtn" class="aw-btn-paper w-full text-xs">📸 Quittung speichern</button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                      <button type="button" id="gameReplayBtn" class="aw-btn-red grow">Nochmal spielen</button>
+                      <a href="https://www.amazon.de/s?k=satin+scrunchies+haarklammern+set+nude&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-green grow">
+                        15 € Set auf Amazon.de &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-4 py-2 bg-brand-charcoal text-xs text-gray-300">
+                <span class="hidden sm:inline">Maus bewegen, wischen oder Pfeile <code class="text-amber-300">&larr;</code> <code class="text-amber-300">&rarr;</code></span>
+                <span class="sm:hidden text-[11px]">Wischen oder Pfeile tippen:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="gameLeftBtn" class="aw-pad-btn" aria-label="Links">&larr;</button>
+                  <button type="button" id="gameRightBtn" class="aw-pad-btn" aria-label="Rechts">&rarr;</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Right: Warm Cream Parchment Inspection & TL;DR Side Panel -->
-        <aside id="tldr-summary" class="aw-panel space-y-4">
+        <aside id="tldr-summary" class="aw-panel space-y-3.5">
           <div class="flex items-center justify-between border-b border-brand-nude pb-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">Faktencheck auf einen Blick</span>
@@ -258,6 +351,10 @@
             </div>
             <span class="bg-red-100 text-red-800 font-mono text-xs font-bold px-2.5 py-1 rounded-full">12 / 100</span>
           </div>
+
+          <button type="button" onclick="switchHeroMode('game', true)" class="aw-btn-gold aw-pulse-gold w-full py-2.5">
+            🎮 Holst du die 165 € raus? Jetzt spielen &rarr;
+          </button>
 
           <div class="grid grid-cols-2 gap-2.5 text-center">
             <div class="p-2.5 bg-brand-cream rounded-xl border border-brand-nude">
@@ -284,10 +381,10 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="openAllDoors()" class="aw-btn-red grow">
+            <button type="button" onclick="switchHeroMode('box'); openAllDoors();" class="aw-btn-red grow">
               Alle 12 öffnen
             </button>
-            <button type="button" onclick="resetDoors()" class="aw-btn-paper">
+            <button type="button" onclick="switchHeroMode('box'); resetDoors();" class="aw-btn-paper">
               Zurücksetzen
             </button>
           </div>
@@ -296,7 +393,7 @@
             <a href="#alternatives-de" class="aw-btn-green text-center">
               Alternativen ab 15 € &rarr;
             </a>
-            <a href="#refund-center" class="aw-btn-gold text-center">
+            <a href="#refund-center" class="aw-btn-paper text-center">
               100 % Erstattung &rarr;
             </a>
           </div>
@@ -369,92 +466,6 @@
           </div>
         </div>
       </aside>
-    </section>
-
-    <!-- Interaktives Mini-Spiel: Schaffst du die 165 €? -->
-    <section id="mini-game" class="mb-12 aw-card p-6 md:p-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
-        <div>
-          <span class="aw-kicker">Mini-Spiel · 20-Sekunden-Challenge</span>
-          <h2 class="text-2xl md:text-3xl text-brand-charcoal">
-            Schaffst du die 165 € Warenwert? (Flucht vor den Haargummis)
-          </h2>
-          <p class="text-xs md:text-sm text-gray-600 mt-1">
-            Bewege die Geschenkbox per Maus, Finger oder Pfeiltasten: Fange seltene <strong>Bodysuits (+68 €)</strong> &amp; <strong>Slips (+18 €)</strong> und weiche <strong>BH-Träger-Stirnbändern (-12 €)</strong> &amp; <strong>Zollgebühren (-20 €)</strong> aus!
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px] shrink-0">
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-full border border-amber-200">✨ Bodysuit +68 €</span>
-          <span class="bg-green-100 text-green-800 font-bold px-2.5 py-1 rounded-full border border-green-200">🎀 Scrunchie +2,50 €</span>
-          <span class="bg-red-100 text-red-800 font-bold px-2.5 py-1 rounded-full border border-red-200">⚠️ BH-Träger -12 €</span>
-        </div>
-      </div>
-
-      <div class="aw-arcade-frame">
-        <div class="aw-arcade-hud">
-          <div class="flex items-center gap-3">
-            <span>Wert: <strong id="gameScore" class="font-mono text-amber-300 text-sm">0.00 €</strong> <span class="text-gray-300">/ 165 €</span></span>
-            <div class="aw-meter-track hidden sm:flex" aria-hidden="true">
-              <div id="gameMeter" class="aw-meter-fill"></div>
-            </div>
-          </div>
-          <div class="flex items-center gap-4 font-mono">
-            <span>Zeit: <strong id="gameTimer" class="text-white">20.0s</strong></span>
-            <span>Rekord: <strong id="gameBest" class="text-amber-300">0.00 €</strong></span>
-          </div>
-        </div>
-
-        <div class="aw-canvas-wrap">
-          <canvas id="skimsGameCanvas" width="640" height="360"></canvas>
-
-          <div id="gameStartOverlay" class="aw-game-overlay">
-            <div class="aw-game-modal space-y-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">20-Sekunden-Unboxing</span>
-              <h3 class="font-serif text-xl md:text-2xl text-brand-charcoal">Holst du die 165 € wieder rein?</h3>
-              <p class="text-xs text-gray-600 leading-relaxed">
-                Im echten Kalender stecken nur ~18 € Haarschmuck. Steuere die Box schnell nach links &amp; rechts und fange echte Kleidung!
-              </p>
-              <div class="grid grid-cols-3 gap-2 text-[11px]">
-                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-amber-800">👗 +68 €</strong><span class="text-gray-600">Bodysuit</span></div>
-                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-green-700">🎀 +2,50 €</strong><span class="text-gray-600">Scrunchie</span></div>
-                <div class="bg-brand-cream border border-brand-nude rounded-xl p-2"><strong class="block text-red-600">🪢 -12 €</strong><span class="text-gray-600">BH-Träger</span></div>
-              </div>
-              <button type="button" id="gameStartBtn" class="aw-btn-red w-full">Challenge starten &rarr;</button>
-            </div>
-          </div>
-
-          <div id="gameEndOverlay" class="aw-game-overlay hidden">
-            <div class="aw-game-modal space-y-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">Labor-Quittung</span>
-              <h3 id="gameRankTitle" class="font-serif text-xl text-brand-charcoal">Scrunchie-Sammler</h3>
-              <div class="bg-white border border-brand-nude rounded-xl p-3 text-xs space-y-1 shadow-inner">
-                <div class="flex justify-between"><span>Bezahlter Preis:</span><strong class="font-mono">165.00 €</strong></div>
-                <div class="flex justify-between"><span>Erbeuteter Wert:</span><strong id="gameFinalScore" class="font-mono text-brand-accent">0.00 €</strong></div>
-                <div class="flex justify-between border-t border-gray-100 pt-1"><span>Bilanz:</span><strong id="gameNetDiff" class="font-mono">-165.00 €</strong></div>
-              </div>
-              <p id="gameSummaryLine" class="text-[11px] text-gray-600 leading-relaxed"></p>
-              <div class="flex flex-wrap gap-2 justify-center">
-                <button type="button" id="gameReplayBtn" class="aw-btn-red grow">Nochmal spielen</button>
-                <a href="https://www.amazon.de/s?k=satin+scrunchies+haarklammern+set+nude&amp;tag=holidayboxlab-21" target="_blank" rel="sponsored nofollow noopener" class="aw-btn-green grow">
-                  15 € Set auf Amazon.de &rarr;
-                </a>
-              </div>
-              <div>
-                <a href="#refund-center" class="text-[11px] font-bold text-brand-accent underline">Oder 100 % Erstattung beantragen &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between px-4 py-2.5 bg-brand-charcoal text-xs text-gray-300">
-          <span class="hidden sm:inline">Maus bewegen, wischen oder Pfeiltasten <code class="text-amber-300">&larr;</code> <code class="text-amber-300">&rarr;</code> nutzen</span>
-          <span class="sm:hidden text-[11px]">Wischen oder Pfeile tippen:</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="gameLeftBtn" class="aw-pad-btn" aria-label="Links">&larr;</button>
-            <button type="button" id="gameRightBtn" class="aw-pad-btn" aria-label="Rechts">&rarr;</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Social Buzz (Parchment Notes) -->
@@ -1181,8 +1192,16 @@ ${name}`;
     updateCalc();
     updateEmail();
 
-    /* Interaktives 165-Euro-Challenge Mini-Spiel */
+    /* Hero Mode Switcher + 165-Euro-Challenge Viral Mini-Game */
     (function () {
+      const boxPane = document.getElementById('boxModePane');
+      const gamePane = document.getElementById('gameModePane');
+      const tabBoxBtn = document.getElementById('tabBoxBtn');
+      const tabGameBtn = document.getElementById('tabGameBtn');
+      const challengeBanner = document.getElementById('challengeBanner');
+      const challengeTargetText = document.getElementById('challengeTargetText');
+      const challengeHint = document.getElementById('gameChallengeHint');
+
       const canvas = document.getElementById('skimsGameCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1192,11 +1211,15 @@ ${name}`;
       const meterEl = document.getElementById('gameMeter');
       const timerEl = document.getElementById('gameTimer');
       const bestEl = document.getElementById('gameBest');
+      const comboPill = document.getElementById('gameComboPill');
       const startOverlay = document.getElementById('gameStartOverlay');
       const endOverlay = document.getElementById('gameEndOverlay');
       const startBtn = document.getElementById('gameStartBtn');
       const replayBtn = document.getElementById('gameReplayBtn');
+      const shareBtn = document.getElementById('gameShareBtn');
+      const cardBtn = document.getElementById('gameCardBtn');
       const rankEl = document.getElementById('gameRankTitle');
+      const percentileEl = document.getElementById('gamePercentilePill');
       const finalScoreEl = document.getElementById('gameFinalScore');
       const netDiffEl = document.getElementById('gameNetDiff');
       const summaryLineEl = document.getElementById('gameSummaryLine');
@@ -1206,23 +1229,44 @@ ${name}`;
       let bestScore = parseFloat(localStorage.getItem('skimsGameBestDE') || '0');
       bestEl.textContent = `${bestScore.toFixed(2)} €`;
 
+      const params = new URLSearchParams(window.location.search);
+      const friendChallenge = parseFloat(params.get('challenge') || '0');
+      if (!isNaN(friendChallenge) && friendChallenge > 0) {
+        challengeBanner.classList.remove('hidden');
+        challengeTargetText.textContent = `${friendChallenge.toFixed(2)} €`;
+        challengeHint.innerHTML = `<strong>Freunde-Challenge:</strong> Schlage <strong>${friendChallenge.toFixed(2)} €</strong> in 20 Sekunden!`;
+      }
+
+      window.switchHeroMode = function (mode, autoStart) {
+        const isGame = mode === 'game';
+        boxPane.classList.toggle('hidden', isGame);
+        gamePane.classList.toggle('hidden', !isGame);
+        tabBoxBtn.classList.toggle('is-active', !isGame);
+        tabGameBtn.classList.toggle('is-active', isGame);
+        if (isGame) {
+          document.getElementById('unboxing-sim').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (autoStart) startGame();
+        }
+      };
+
       const ITEMS = [
-        { label: '+2.50€', icon: '🎀', val: 2.50, kind: 'filler', weight: 22, speed: 150 },
-        { label: '+0.80€', icon: '📎', val: 0.80, kind: 'filler', weight: 20, speed: 165 },
-        { label: '+1.20€', icon: '🧽', val: 1.20, kind: 'filler', weight: 15, speed: 155 },
-        { label: '+1.50€', icon: '🔑', val: 1.50, kind: 'filler', weight: 12, speed: 170 },
-        { label: '+68€', icon: '👗', val: 68.00, kind: 'jackpot', weight: 8, speed: 225 },
-        { label: '+24€', icon: '🕯️', val: 24.00, kind: 'jackpot', weight: 8, speed: 195 },
-        { label: '+18€', icon: '👙', val: 18.00, kind: 'jackpot', weight: 9, speed: 185 },
-        { label: '-12€', icon: '🪢', val: -12.00, kind: 'hazard', weight: 14, speed: 185 },
-        { label: '-20€', icon: '📦', val: -20.00, kind: 'hazard', weight: 9, speed: 200 }
+        { label: '+2.50€', icon: '🎀', val: 2.50, kind: 'filler', weight: 22, speed: 150, quip: 'Haargummi-Lager lässt grüßen 😭' },
+        { label: '+0.80€', icon: '📎', val: 0.80, kind: 'filler', weight: 20, speed: 165, quip: 'Draht-Haarnadel!' },
+        { label: '+1.20€', icon: '🧽', val: 1.20, kind: 'filler', weight: 15, speed: 155, quip: 'Schaumstoff-Toy!' },
+        { label: '+1.50€', icon: '🔑', val: 1.50, kind: 'filler', weight: 12, speed: 170, quip: 'Werbe-Anhänger!' },
+        { label: '+68€', icon: '👗', val: 68.00, kind: 'jackpot', weight: 8, speed: 225, quip: 'JACKPOT! ECHTE SHAPEWEAR! 👑' },
+        { label: '+24€', icon: '🕯️', val: 24.00, kind: 'jackpot', weight: 8, speed: 195, quip: 'WELLNESS-TREFFER! ✨' },
+        { label: '+18€', icon: '👙', val: 18.00, kind: 'jackpot', weight: 9, speed: 185, quip: '450$-SLIP GEFANGEN! 🔥' },
+        { label: '-12€', icon: '🪢', val: -12.00, kind: 'hazard', weight: 14, speed: 185, quip: 'TÜRCHEN-4-TRAUMA! 💀' },
+        { label: '-20€', icon: '📦', val: -20.00, kind: 'hazard', weight: 9, speed: 200, quip: 'ZOLL-SCHOCK! 💸' }
       ];
       const totalWeight = ITEMS.reduce((s, it) => s + it.weight, 0);
       const snow = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 1.8, v: 18 + Math.random() * 26 }));
 
-      let state = 'idle', score = 0, timeLeft = DURATION, boxX = W / 2;
+      let state = 'idle', score = 0, timeLeft = DURATION, boxX = W / 2, combo = 0, maxCombo = 0, boxBounce = 0;
       const boxW = 92, boxH = 38, boxY = H - 48;
-      let drops = [], popups = [], keys = { left: false, right: false }, spawnAccum = 0, shakeTime = 0, stats = { filler: 0, jackpot: 0, hazard: 0 }, lastTs = 0;
+      let drops = [], popups = [], confetti = [], keys = { left: false, right: false }, spawnAccum = 0, shakeTime = 0;
+      let stats = { filler: 0, jackpot: 0, hazard: 0 }, lastTs = 0, lastVerdict = { rank: '', pct: '', line: '' };
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = W * dpr; canvas.height = H * dpr;
@@ -1236,12 +1280,30 @@ ${name}`;
       }
       function pickItem() { let r = Math.random() * totalWeight; for (const it of ITEMS) { r -= it.weight; if (r <= 0) return it; } return ITEMS[0]; }
       function spawnDrop() { const spec = pickItem(); drops.push({ ...spec, x: 28 + Math.random() * (W - 56), y: -26, vy: spec.speed + Math.random() * 35, rot: (Math.random() - 0.5) * 0.25 }); }
-      function updateHud() { scoreEl.textContent = `${score.toFixed(2)} €`; timerEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`; meterEl.style.width = `${Math.min(100, Math.max(0, (score / TARGET) * 100))}%`; }
-
+      function burstConfetti(x, y) {
+        const colors = ['#f2c45a', '#e2405a', '#57d69a', '#fffaf0', '#6fb8ff'];
+        for (let i = 0; i < 22; i++) {
+          const ang = Math.random() * Math.PI * 2, spd = 70 + Math.random() * 150;
+          confetti.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 60, color: colors[i % colors.length], life: 0.9, size: 3 + Math.random() * 3 });
+        }
+      }
+      function updateHud() {
+        scoreEl.textContent = `${score.toFixed(2)} €`; timerEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+        meterEl.style.width = `${Math.min(100, Math.max(0, (score / TARGET) * 100))}%`;
+        if (combo >= 2) { comboPill.textContent = `🔥 x${combo}`; comboPill.classList.remove('hidden'); } else comboPill.classList.add('hidden');
+      }
       function startGame() {
-        state = 'playing'; score = 0; timeLeft = DURATION; drops = []; popups = []; stats = { filler: 0, jackpot: 0, hazard: 0 };
-        spawnAccum = 0; shakeTime = 0; boxX = W / 2; canvas.style.touchAction = 'none';
-        startOverlay.classList.add('hidden'); endOverlay.classList.add('hidden'); updateHud(); lastTs = performance.now();
+        state = 'playing'; score = 0; timeLeft = DURATION; drops = []; popups = []; confetti = [];
+        stats = { filler: 0, jackpot: 0, hazard: 0 }; combo = 0; maxCombo = 0; spawnAccum = 0; shakeTime = 0; boxX = W / 2;
+        canvas.style.touchAction = 'none'; startOverlay.classList.add('hidden'); endOverlay.classList.add('hidden');
+        comboPill.classList.add('hidden'); updateHud(); lastTs = performance.now();
+      }
+      function getEmotionalResult() {
+        const pctNum = Math.min(99, Math.max(12, Math.round(14 + (score / TARGET) * 78)));
+        if (score >= TARGET) return { rank: '👑 Break-Even-Legende!', pct: `Besser als ${pctNum} % aller Käufer`, line: `Stark! Mit ${score.toFixed(2)} € hast du den 165-€-Preis geschlagen (Max-Combo x${maxCombo}). Fordere jetzt Freunde heraus!` };
+        if (score >= 95) return { rank: '💅 Schnäppchen-Profi', pct: `Schlauer als ${pctNum} % aller Shopper`, line: `Starke ${score.toFixed(2)} €! Nur ein Bodysuit hat gefehlt — schick die Challenge in deine Gruppe!` };
+        if (score >= 25) return { rank: '🎀 Scrunchie-Sammler', pct: `Schneller als ${pctNum} % der Unboxer`, line: `${stats.filler}x Haarschmuck & ${stats.hazard}x BH-Träger-Treffer. Schau dir lieber echte Alternativen ab 15 € an!` };
+        return { rank: '😭 Echte-Box-Realismus', pct: `Authentischer 18-€-Club (${pctNum} %)`, line: `Glückwunsch: Exakt wie die echte 165-€-Box — 0 % Kleidung, 100 % Haargummis & Reue!` };
       }
       function endGame() {
         state = 'ended'; canvas.style.touchAction = 'pan-y';
@@ -1250,10 +1312,38 @@ ${name}`;
         finalScoreEl.textContent = `${score.toFixed(2)} €`;
         netDiffEl.textContent = `${diff >= 0 ? '+' : '-'}${Math.abs(diff).toFixed(2)} €`;
         netDiffEl.style.color = diff >= 0 ? '#185b3a' : '#9d1f36';
-        rankEl.textContent = score >= TARGET ? 'Break-Even-Legende!' : (score >= 95 ? 'Fast an der Shapewear!' : (score >= 25 ? 'Scrunchie-Sammler' : 'Echte-Box-Überlebende(r)'));
-        summaryLineEl.textContent = `${stats.jackpot}x echte Mode/Wellness, ${stats.filler}x Haarschmuck und ${stats.hazard}x BH-Träger/Zoll getroffen.`;
+        lastVerdict = getEmotionalResult();
+        if (!isNaN(friendChallenge) && friendChallenge > 0) {
+          lastVerdict.pct = score > friendChallenge ? `🏆 DU HAST GEWONNEN (vs. ${friendChallenge.toFixed(2)} €)!` : `⚔️ Dein Freund führt (${friendChallenge.toFixed(2)} €) — Nochmal!`;
+        }
+        rankEl.textContent = lastVerdict.rank; percentileEl.textContent = lastVerdict.pct; summaryLineEl.textContent = lastVerdict.line;
         endOverlay.classList.remove('hidden');
       }
+      shareBtn.addEventListener('click', () => {
+        const shareUrl = `https://www.skimsadventcalendar.com/de/?challenge=${score.toFixed(2)}`;
+        const text = `Ich habe ${score.toFixed(2)} € aus dem 165 € SKIMS Adventskalender gerettet (${lastVerdict.rank})! Schaffst du mehr in 20s? 👉 ${shareUrl}`;
+        if (navigator.share) navigator.share({ title: 'SKIMS 165 € Challenge', text, url: shareUrl }).catch(() => {});
+        else navigator.clipboard.writeText(text).then(() => showToast('Challenge-Link kopiert! Ab in die Gruppe damit!'));
+      });
+      cardBtn.addEventListener('click', () => {
+        const c = document.createElement('canvas'); c.width = 720; c.height = 900; const g = c.getContext('2d');
+        const bg = g.createLinearGradient(0, 0, 0, 900); bg.addColorStop(0, '#1d2c5c'); bg.addColorStop(1, '#101b3a');
+        g.fillStyle = bg; g.fillRect(0, 0, 720, 900);
+        g.fillStyle = '#fffaf0'; rRect(g, 56, 70, 608, 760, 28); g.fill(); g.strokeStyle = '#f2c45a'; g.lineWidth = 4; g.stroke();
+        g.fillStyle = '#9d1f36'; g.font = 'bold 20px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('HOLIDAY BOX TRUTH LAB · QUITTUNG', 360, 140);
+        g.fillStyle = '#2a2233'; g.font = 'bold 34px Fraunces, Georgia, serif'; g.fillText(lastVerdict.rank, 360, 210);
+        g.fillStyle = '#f2c45a'; rRect(g, 140, 240, 440, 46, 23); g.fill();
+        g.fillStyle = '#3a260a'; g.font = 'bold 18px Inter, sans-serif'; g.fillText(lastVerdict.pct, 360, 270);
+        g.fillStyle = '#f8f1e4'; rRect(g, 100, 320, 520, 210, 20); g.fill();
+        g.fillStyle = '#6a6070'; g.font = 'bold 18px Inter, sans-serif'; g.fillText('20-SEKUNDEN-BEUTE VS. 165 € PREIS', 360, 370);
+        g.fillStyle = score >= TARGET ? '#185b3a' : '#e2405a'; g.font = 'bold 76px Fraunces, Georgia, serif'; g.fillText(`${score.toFixed(2)} €`, 360, 465);
+        g.fillStyle = '#2a2233'; g.font = '600 20px Inter, sans-serif'; g.fillText(`Mode/SPA: ${stats.jackpot}  ·  Haargummis: ${stats.filler}  ·  Fallen: ${stats.hazard}`, 360, 585);
+        g.fillStyle = '#1d2c5c'; rRect(g, 100, 715, 520, 56, 28); g.fill();
+        g.fillStyle = '#ffe7a3'; g.font = 'bold 18px ui-monospace, monospace'; g.fillText(`skimsadventcalendar.com/de/?challenge=${score.toFixed(2)}`, 360, 750);
+        const link = document.createElement('a'); link.download = `skims-165eur-${score.toFixed(0)}.png`; link.href = c.toDataURL('image/png'); link.click();
+        showToast('Ergebnis-Karte gespeichert!');
+      });
+
       function setPointerX(clientX) { const rect = canvas.getBoundingClientRect(); boxX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, ((clientX - rect.left) / rect.width) * W)); }
       canvas.addEventListener('mousemove', e => { if (state === 'playing') setPointerX(e.clientX); });
       canvas.addEventListener('touchstart', e => { if (state === 'playing' && e.touches[0]) { e.preventDefault(); setPointerX(e.touches[0].clientX); } }, { passive: false });
@@ -1267,31 +1357,40 @@ ${name}`;
       function step(ts) {
         const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000); lastTs = ts;
         for (const s of snow) { s.y += s.v * dt; if (s.y > H) { s.y = -4; s.x = Math.random() * W; } }
+        if (boxBounce > 0) boxBounce = Math.max(0, boxBounce - dt * 5);
         if (state === 'playing') {
           timeLeft -= dt;
           if (timeLeft <= 0) { timeLeft = 0; updateHud(); endGame(); }
           else {
-            if (keys.left) boxX -= 380 * dt; if (keys.right) boxX += 380 * dt;
+            if (keys.left) boxX -= 390 * dt; if (keys.right) boxX += 390 * dt;
             boxX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, boxX));
-            spawnAccum += dt; if (spawnAccum >= 0.42) { spawnAccum = 0; spawnDrop(); }
+            spawnAccum += dt; if (spawnAccum >= 0.4) { spawnAccum = 0; spawnDrop(); }
             if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
             for (let i = drops.length - 1; i >= 0; i--) {
               const d = drops[i]; d.y += d.vy * dt;
               if (Math.abs(d.x - boxX) < boxW * 0.56 && d.y > boxY - 12 && d.y < boxY + 26) {
-                score = Math.max(0, score + d.val); stats[d.kind]++; if (d.kind === 'hazard') shakeTime = 0.22;
-                popups.push({ x: d.x, y: boxY - 18, txt: d.label, color: d.kind === 'jackpot' ? '#f2c45a' : (d.kind === 'hazard' ? '#ff6b81' : '#fffaf0'), life: 0.75 });
-                drops.splice(i, 1); updateHud();
+                boxBounce = 1;
+                if (d.kind === 'hazard') { combo = 0; score = Math.max(0, score + d.val); shakeTime = 0.25; popups.push({ x: d.x, y: boxY - 22, txt: d.quip, color: '#ff6b81', life: 0.95 }); }
+                else {
+                  combo++; if (combo > maxCombo) maxCombo = combo;
+                  const mult = combo >= 4 ? 1.25 : 1, gained = d.val * mult; score += gained;
+                  if (d.kind === 'jackpot') { burstConfetti(d.x, boxY); popups.push({ x: d.x, y: boxY - 24, txt: d.quip, color: '#ffe7a3', life: 1.05 }); }
+                  else popups.push({ x: d.x, y: boxY - 18, txt: combo >= 4 ? `+${gained.toFixed(2)}€ 🔥` : d.label, color: '#fffaf0', life: 0.75 });
+                }
+                stats[d.kind]++; drops.splice(i, 1); updateHud();
               } else if (d.y > H + 30) drops.splice(i, 1);
             }
             for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 36 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+            for (let i = confetti.length - 1; i >= 0; i--) { const p = confetti[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt; if (p.life <= 0) confetti.splice(i, 1); }
             updateHud();
           }
         }
         ctx.save();
-        if (shakeTime > 0) ctx.translate((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 5);
+        if (shakeTime > 0) ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
         const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1d2c5c'); bg.addColorStop(1, '#101b3a');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (const s of snow) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+        for (const p of confetti) { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); ctx.globalAlpha = 1; }
         for (const d of drops) {
           ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
           ctx.fillStyle = d.kind === 'jackpot' ? 'rgba(242,196,90,0.22)' : (d.kind === 'hazard' ? 'rgba(226,64,90,0.28)' : 'rgba(255,250,240,0.14)');
@@ -1301,15 +1400,18 @@ ${name}`;
           ctx.font = '700 10px ui-monospace, monospace'; ctx.fillStyle = d.kind === 'jackpot' ? '#ffe7a3' : (d.kind === 'hazard' ? '#ffc2cc' : '#fffaf0'); ctx.fillText(d.label, 0, 12);
           ctx.restore();
         }
-        const bx = boxX - boxW / 2;
+        const scaleB = 1 + boxBounce * 0.08;
+        ctx.save(); ctx.translate(boxX, boxY + boxH / 2); ctx.scale(scaleB, 2 - scaleB);
         ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#d8c8a8'; ctx.lineWidth = 2;
-        rRect(ctx, bx, boxY, boxW, boxH, 9); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#e2405a'; ctx.fillRect(boxX - 5, boxY, 10, boxH); ctx.fillRect(bx, boxY + boxH / 2 - 4, boxW, 8);
-        ctx.fillStyle = '#2a2233'; ctx.font = '700 10px Fraunces, Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText('2026 BOX', boxX, boxY + boxH + 10);
-        for (const p of popups) { ctx.globalAlpha = Math.max(0, p.life / 0.75); ctx.font = '800 14px ui-monospace, monospace'; ctx.fillStyle = p.color; ctx.textAlign = 'center'; ctx.fillText(p.txt, p.x, p.y); ctx.globalAlpha = 1; }
+        rRect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e2405a'; ctx.fillRect(-5, -boxH / 2, 10, boxH); ctx.fillRect(-boxW / 2, -4, boxW, 8);
+        ctx.restore();
+        ctx.fillStyle = '#ffe7a3'; ctx.font = '700 10px Fraunces, Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText('2026 BOX', boxX, boxY + boxH + 11);
+        for (const p of popups) { ctx.globalAlpha = Math.max(0, p.life); ctx.font = '800 13px Inter, sans-serif'; ctx.fillStyle = p.color; ctx.textAlign = 'center'; ctx.fillText(p.txt, p.x, p.y); ctx.globalAlpha = 1; }
         ctx.restore();
         requestAnimationFrame(step);
       }
+      if (!isNaN(friendChallenge) && friendChallenge > 0) switchHeroMode('game', false);
       requestAnimationFrame(step);
     })();
   </script>

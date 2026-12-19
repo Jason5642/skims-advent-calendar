@@ -229,6 +229,7 @@ img { height: auto; }
 .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
 .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
 .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
 
 /* Typography */
@@ -400,7 +401,7 @@ img { height: auto; }
   font-weight: 600;
   transition: color 150ms ease;
 }
-.aw-nav a:hover { color: var(--gold); }
+.aw-nav a.is-highlight, .aw-nav a:hover { color: var(--gold); }
 .aw-lang-pill {
   display: inline-flex;
   align-items: center;
@@ -980,3 +981,75 @@ img { height: auto; }
   -webkit-user-select: none;
 }
 .aw-pad-btn:active { background: rgba(242, 196, 90, 0.35); }
+
+/* Hero Mode Switcher & Viral Game CTA */
+.aw-stage-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(16, 27, 58, 0.65);
+  border: 1px solid rgba(242, 196, 90, 0.32);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  margin-bottom: 12px;
+}
+.aw-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 250, 240, 0.86);
+  transition: all 160ms ease;
+  cursor: pointer;
+}
+.aw-tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.aw-tab-btn.is-active {
+  background: linear-gradient(#ffe69f, var(--gold) 60%, #d9a336);
+  color: #3a260a;
+  box-shadow: 0 2px 8px rgba(242, 196, 90, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.aw-hot-dot {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--red);
+  color: #fff;
+  text-transform: uppercase;
+}
+@keyframes goldGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 0 var(--gold-d), 0 0 0 0 rgba(242, 196, 90, 0.55); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 0 var(--gold-d), 0 0 18px 4px rgba(242, 196, 90, 0.65); }
+}
+.aw-pulse-gold { animation: goldGlow 2.2s ease-in-out infinite; }
+.aw-challenge-banner {
+  background: linear-gradient(135deg, rgba(242, 196, 90, 0.2), rgba(226, 64, 90, 0.2));
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: #fffaf0;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.aw-percentile-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffe7a3, #f2c45a);
+  color: #3a260a;
+  border: 1px solid #c99223;
+  box-shadow: 0 2px 6px rgba(168, 118, 28, 0.22);
+}
