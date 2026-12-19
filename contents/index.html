@@ -259,12 +259,13 @@
       { day: 12, name: "Metallic Hair Clip Pack", cost: 2.00, tag: "Metal Barrette" }
     ];
     let openedDoors = new Set();
+    let cascadeTimers = [];
     const doorsGrid = document.getElementById('doorsGrid');
-    function renderDoors() {
+    function initDoors() {
       doorsGrid.innerHTML = doorsData.map((item, idx) => {
         const th = themes[idx % themes.length];
         return `
-        <div class="door-card cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : (item.day === 1 && openedDoors.size === 0 ? 'is-glow' : '')}" data-theme="${th}" onclick="toggleDoor(${item.day})">
+        <div class="door-card cursor-pointer select-none ${item.day === 1 ? 'is-glow' : ''}" data-day="${item.day}" data-theme="${th}" onclick="toggleDoor(${item.day})">
           <div class="door-inner w-full h-full relative">
             <div class="door-front absolute inset-0 flex flex-col items-center justify-center p-2">
               <span class="door-num-badge">${item.day}</span>
@@ -277,6 +278,20 @@
           </div>
         </div>
       `; }).join('');
+      syncDoorsState();
+    }
+    function clearCascade() { cascadeTimers.forEach(id => clearTimeout(id)); cascadeTimers = []; }
+    function syncDoorsState(highlightDay) {
+      doorsData.forEach(item => {
+        const card = doorsGrid.querySelector(`[data-day="${item.day}"]`);
+        if (!card) return;
+        card.classList.toggle('opened', openedDoors.has(item.day));
+        card.classList.toggle('is-glow', item.day === 1 && openedDoors.size === 0);
+        if (highlightDay === item.day) {
+          card.classList.add('is-flipping');
+          cascadeTimers.push(setTimeout(() => card.classList.remove('is-flipping'), 520));
+        }
+      });
       const count = openedDoors.size;
       let total = 0;
       openedDoors.forEach(day => { const it = doorsData.find(d => d.day === day); if (it) total += it.cost; });
@@ -285,15 +300,25 @@
       const def = total - 148;
       document.getElementById('priceDeficit').textContent = `${def >= 0 ? '+' : '-'}$${Math.abs(def).toFixed(2)}`;
     }
-    function toggleDoor(day) { if (openedDoors.has(day)) openedDoors.delete(day); else openedDoors.add(day); renderDoors(); }
-    function openAllDoors() { doorsData.forEach(d => openedDoors.add(d.day)); renderDoors(); }
-    function resetDoors() { openedDoors.clear(); renderDoors(); }
+    function toggleDoor(day) { clearCascade(); if (openedDoors.has(day)) openedDoors.delete(day); else openedDoors.add(day); syncDoorsState(day); }
+    function openAllDoors() {
+      clearCascade();
+      doorsData.filter(d => !openedDoors.has(d.day)).forEach((item, idx) => {
+        cascadeTimers.push(setTimeout(() => { openedDoors.add(item.day); syncDoorsState(item.day); }, idx * 160));
+      });
+    }
+    function resetDoors() {
+      clearCascade();
+      doorsData.filter(d => openedDoors.has(d.day)).reverse().forEach((item, idx) => {
+        cascadeTimers.push(setTimeout(() => { openedDoors.delete(item.day); syncDoorsState(); }, idx * 55));
+      });
+    }
     function filterItems(category, btn) {
       document.querySelectorAll('.category-btn').forEach(b => { b.classList.remove('bg-brand-charcoal', 'text-white', 'active'); b.classList.add('bg-white', 'text-gray-700'); });
       if (btn) { btn.classList.remove('bg-white', 'text-gray-700'); btn.classList.add('bg-brand-charcoal', 'text-white', 'active'); }
       document.querySelectorAll('#tableBody tr').forEach(row => { row.style.display = (category === 'all' || row.getAttribute('data-category') === category) ? '' : 'none'; });
     }
-    renderDoors();
+    initDoors();
   </script>
 </body>
 </html>

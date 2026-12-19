@@ -579,15 +579,26 @@ img { height: auto; }
 }
 
 /* Interactive 3D Door Cards inside the Velvet Box */
-.door-card { perspective: 1000px; height: 118px; }
+.door-card {
+  perspective: 1000px;
+  height: 118px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
 @media (min-width: 640px) { .door-card { height: 126px; } }
+.door-card.is-flipping {
+  transform: scale(1.045) translateY(-3px);
+  z-index: 12;
+}
 .door-inner {
-  transition: transform 0.6s cubic-bezier(0.35, 0.1, 0.25, 1);
+  transition: transform 0.62s cubic-bezier(0.34, 1.35, 0.64, 1);
   transform-style: preserve-3d;
 }
 .door-card:hover .door-front {
   transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), 0 0 0 2px var(--gold);
+}
+.door-card.is-flipping .door-back {
+  box-shadow: 0 0 0 2.5px var(--gold), 0 12px 24px rgba(0, 0, 0, 0.4);
 }
 .door-card.opened .door-inner { transform: rotateY(180deg); }
 .door-front, .door-back {

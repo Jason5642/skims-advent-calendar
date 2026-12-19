@@ -912,12 +912,13 @@
 
     let openedDoors = new Set();
     let lastOpenedDay = null;
+    let cascadeTimers = [];
     const doorsGrid = document.getElementById('doorsGrid');
     const spotlightEl = document.getElementById('doorSpotlight');
 
-    function renderDoors() {
+    function initDoors() {
       doorsGrid.innerHTML = doorsData.map(item => `
-        <div class="door-card cursor-pointer select-none ${openedDoors.has(item.day) ? 'opened' : (item.day === 1 && openedDoors.size === 0 ? 'is-glow' : '')}" data-theme="${item.theme}" onclick="toggleDoor(${item.day})">
+        <div class="door-card cursor-pointer select-none ${item.day === 1 ? 'is-glow' : ''}" data-day="${item.day}" data-theme="${item.theme}" onclick="toggleDoor(${item.day})">
           <div class="door-inner w-full h-full relative">
             <div class="door-front absolute inset-0 flex flex-col items-center justify-center p-2">
               <span class="door-num-badge">${item.day}</span>
@@ -936,10 +937,32 @@
           </div>
         </div>
       `).join('');
+      syncDoorsState();
+    }
+
+    function clearCascade() {
+      cascadeTimers.forEach(id => clearTimeout(id));
+      cascadeTimers = [];
+    }
+
+    function syncDoorsState(highlightDay) {
+      doorsData.forEach(item => {
+        const card = doorsGrid.querySelector(`[data-day="${item.day}"]`);
+        if (!card) return;
+        const isOpen = openedDoors.has(item.day);
+        card.classList.toggle('opened', isOpen);
+        card.classList.toggle('is-glow', item.day === 1 && openedDoors.size === 0);
+        if (highlightDay === item.day) {
+          card.classList.add('is-flipping');
+          const t = setTimeout(() => card.classList.remove('is-flipping'), 520);
+          cascadeTimers.push(t);
+        }
+      });
       updateUnboxStats();
     }
 
     function toggleDoor(day) {
+      clearCascade();
       if (openedDoors.has(day)) {
         openedDoors.delete(day);
         if (lastOpenedDay === day) lastOpenedDay = null;
@@ -947,19 +970,33 @@
         openedDoors.add(day);
         lastOpenedDay = day;
       }
-      renderDoors();
+      syncDoorsState(day);
     }
 
     function openAllDoors() {
-      doorsData.forEach(d => openedDoors.add(d.day));
-      lastOpenedDay = 12;
-      renderDoors();
+      clearCascade();
+      const remaining = doorsData.filter(d => !openedDoors.has(d.day));
+      remaining.forEach((item, idx) => {
+        const t = setTimeout(() => {
+          openedDoors.add(item.day);
+          lastOpenedDay = item.day;
+          syncDoorsState(item.day);
+        }, idx * 160);
+        cascadeTimers.push(t);
+      });
     }
 
     function resetDoors() {
-      openedDoors.clear();
-      lastOpenedDay = null;
-      renderDoors();
+      clearCascade();
+      const openList = doorsData.filter(d => openedDoors.has(d.day)).reverse();
+      openList.forEach((item, idx) => {
+        const t = setTimeout(() => {
+          openedDoors.delete(item.day);
+          if (openedDoors.size === 0) lastOpenedDay = null;
+          syncDoorsState();
+        }, idx * 55);
+        cascadeTimers.push(t);
+      });
     }
 
     function updateUnboxStats() {
@@ -1099,7 +1136,7 @@ ${name}`;
       }, 3000);
     }
 
-    renderDoors();
+    initDoors();
     updateCalc();
     updateEmail();
   </script>
